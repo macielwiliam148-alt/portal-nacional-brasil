@@ -26,6 +26,19 @@ Referências:
 - https://dynmap.wiki.gg/wiki/Configuration.txt
 - https://dynmap.wiki.gg/wiki/Using_Markers
 
+## Integração da projeção e dos tiles (20/12/2026)
+
+A implementação de `satellite-v2.html` agora segue o comportamento do código-fonte público do Dynmap (`HDProjection`, `HDMapType` e `DynmapTileLayer`), em vez de tratar o zoom Leaflet como se fosse diretamente o prefixo do tile.
+
+Para o mapa Earth do RulerCraft, a configuração pública informa `mapzoomout=5`, `mapzoomin=2`, `tilescale=0`, `tileSize=128` e matriz `worldtomap` com Xmap=2X e Ymap=-2Z. A transformação de coordenadas do mundo para o Leaflet CRS.Simple é, portanto:
+
+- `lng = X / 16`
+- `lat = -4 - Z / 16`
+
+O zoom Leaflet segue o intervalo 0–7 (5 níveis nativos de zoom-out + 2 níveis de zoom-in). Para cada tile, o motor calcula `zoomOutLevel = max(0, mapzoomout - leafletZoom)`, multiplica as coordenadas de tile por `2^zoomOutLevel`, inverte Y para o sistema HD e aplica o prefixo `z_` repetido conforme o nível de zoom-out. Biomes usa `mapzoomout=4` e `mapzoomin=0`.
+
+**Ainda pendente:** validar em navegador se o host realmente serve os JPGs em `/tiles/RulerEarth/flat/...` e confirmar a posição visual com um ponto conhecido. A configuração pública e o código-fonte do Dynmap confirmam a matemática e o padrão de nomes, mas não comprovam que o host disponibilize diretamente cada arquivo de tile.
+
 ## Regras de integração
 
 1. Não carregar a página HTML do Dynmap em iframe.
