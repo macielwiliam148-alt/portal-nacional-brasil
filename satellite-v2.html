@@ -44,9 +44,9 @@ const toWorld=ll=>({x:ll.lng/2,z:-ll.lat/2});
 map.setView(toLatLng(centerX,centerZ),baseZoom);
 const baseUrl='https://map.rulercraft.com/tiles/';
 function tileName(c){
- const dz=c.z-baseZoom, tx=c.x, ty=-c.y;
+ const dz=baseZoom-c.z, tx=c.x, ty=-c.y;
  const gx=Math.floor(tx/32), gy=Math.floor(ty/32);
- const prefix=dz<0?'z'.repeat(-dz)+'_':'';
+ const prefix=dz>0?'z'.repeat(dz)+'_':'';
  return baseUrl+'RulerEarth/flat/'+gx+'_'+gy+'/'+prefix+tx+'_'+ty+'.jpg';
 }
 const base=L.tileLayer('',{tileSize:128,minZoom:0,maxZoom:7,zoomOffset:0,keepBuffer:3,updateWhenIdle:true,updateWhenZooming:false,crossOrigin:true});
