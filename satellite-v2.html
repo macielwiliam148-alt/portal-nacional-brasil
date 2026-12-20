@@ -48,7 +48,7 @@ let activeMap={world:'RulerEarth',prefix:'flat',name:'Earth',mapzoomout:5,mapzoo
 function tileName(c){
  // Leaflet usa zoom 0 como escala-base. Zooms negativos correspondem
  // aos níveis de afastamento do Dynmap; coords já contém a escala correta.
- const zoomOutLevel=Math.max(0,-c.z), tx=c.x, ty=-c.y;
+ const zoomOutLevel=Math.max(0,-c.z), tx=c.x, ty=c.y;
  const gx=Math.floor(tx/32), gy=Math.floor(ty/32);
  const prefix=zoomOutLevel===0?'':'z'.repeat(zoomOutLevel)+'_';
  return baseUrl+activeMap.world+'/'+activeMap.prefix+'/'+gx+'_'+gy+'/'+prefix+tx+'_'+ty+'.jpg';
