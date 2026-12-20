@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4f0e4">
+<title>Satélite de Mané Imperial · Motor Cartográfico</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<style>
+:root{--paper:#f5f1e7;--paper2:#eae4d5;--ink:#1c3023;--green:#244d34;--gold:#b89a5b;--line:#d5cbb6;--muted:#718071}
+*{box-sizing:border-box}html,body,#app{margin:0;width:100%;height:100%;overflow:hidden;font-family:Inter,system-ui,Arial,sans-serif;color:var(--ink)}body{background:#12251a}
+#map{position:absolute;inset:0;background:#203b2b;z-index:1}.leaflet-container{background:#1b3325;font:inherit}.leaflet-control-attribution{font-size:9px!important}
+header{position:absolute;z-index:500;top:14px;left:88px;right:14px;display:flex;gap:10px;align-items:center;pointer-events:none}
+.brand,.search,.tools,.panel,.status{pointer-events:auto;background:#fbf8efed;border:1px solid var(--line);box-shadow:0 8px 28px #08170f30;backdrop-filter:blur(14px)}
+.brand{height:52px;padding:0 16px;border-radius:28px;display:flex;align-items:center;gap:10px;font:13px Georgia,serif;letter-spacing:.14em;white-space:nowrap}.crest{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--gold);background:#ece8d9;font-size:17px;color:var(--green)}
+.search{height:52px;border-radius:28px;display:flex;align-items:center;gap:8px;padding:0 15px;flex:1;max-width:590px}.search input{border:0;outline:0;background:transparent;min-width:0;flex:1;font:13px inherit;color:var(--ink)}.search button,.action{border:0;border-radius:22px;background:var(--green);color:#fff;padding:9px 14px;font-size:10px;font-weight:800;letter-spacing:.1em}
+.tools{position:absolute;z-index:510;right:14px;top:50%;transform:translateY(-50%);padding:7px;border-radius:16px;display:flex;flex-direction:column;gap:5px}.tools button{width:43px;height:43px;border:1px solid transparent;border-radius:10px;background:transparent;color:var(--green);font-size:19px}.tools button:hover,.tools button.active{background:#e4eadf;border-color:#c4d1bf}
+.panel{position:absolute;z-index:520;right:75px;top:50%;transform:translate(10px,-50%);width:min(350px,calc(100vw - 92px));max-height:78vh;overflow:auto;padding:17px;border-radius:17px;opacity:0;pointer-events:none;transition:.18s}.panel.open{opacity:1;pointer-events:auto;transform:translate(0,-50%)}.panelhead{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:11px;margin-bottom:13px}.panelhead h2{font:20px Georgia,serif;margin:0}.panelhead button{border:0;background:#eae5d8;border-radius:50%;width:30px;height:30px;font-size:20px;color:var(--ink)}
+.eyebrow{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:#8b7441;font-weight:800}.muted{color:var(--muted);font-size:11px;line-height:1.6}.field{display:block;margin:10px 0 5px;font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:#536453}.panel input,.panel select,.panel textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fffdf7;color:var(--ink);font:12px system-ui}.panel textarea{resize:vertical}.action{width:100%;margin-top:10px;padding:12px;border-radius:9px}.option{width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;background:#fffdf7;color:var(--ink);display:flex;justify-content:space-between;margin:7px 0;text-align:left}.option.active{border-color:#8ba187;background:#e8eee3}.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.listitem{display:flex;align-items:center;gap:8px;border-bottom:1px solid #e4ddce;padding:9px 0;font-size:11px}.listitem .grow{flex:1;min-width:0}.listitem strong{display:block}.listitem small{color:var(--muted);font-size:9px}.listitem button{border:1px solid var(--line);border-radius:6px;background:#fffdf7;padding:5px 7px;color:var(--green)}
+.status{position:absolute;z-index:500;left:88px;bottom:13px;border-radius:20px;padding:9px 13px;font-size:9px;letter-spacing:.08em;color:#435344}.status i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#9aab68;margin-right:7px}.coords{position:absolute;z-index:500;right:75px;bottom:13px;border-radius:20px;padding:9px 12px;font-size:9px;background:#fbf8efed;border:1px solid var(--line);color:#435344}
+#notice{position:absolute;z-index:530;left:50%;top:78px;transform:translateX(-50%);max-width:calc(100vw - 120px);padding:9px 13px;border-radius:10px;background:#fbf3df;border:1px solid #c9aa69;color:#5a4a2d;font-size:10px;box-shadow:0 4px 16px #0002;display:none}
+.custom-div-icon{background:transparent;border:0}.map-sticker{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#fffdf2;border:2px solid #9a854f;box-shadow:0 2px 8px #0005;font-size:18px}
+.leaflet-interactive{cursor:pointer}
+@media(max-width:680px){header{left:64px;right:8px;top:8px;gap:6px}.brand{height:43px;padding:0 10px;font-size:9px;letter-spacing:.07em}.crest{width:25px;height:25px;font-size:14px}.search{height:43px;padding:0 10px}.search input{font-size:11px}.search button{padding:7px 9px;font-size:8px}.tools{right:7px;padding:4px;gap:3px}.tools button{width:37px;height:37px;font-size:17px}.panel{right:55px;width:min(320px,calc(100vw - 68px));max-height:72vh;padding:14px}.status{left:64px;bottom:8px;font-size:8px}.coords{right:55px;bottom:8px;font-size:8px}#notice{top:59px;font-size:9px}}
+</style>
+</head>
+<body><div id="app">
+<div id="map" aria-label="Mapa interativo do mundo RulerEarth"></div>
+<header><div class="brand"><span class="crest">♜</span><span>SATÉLITE DE MANÉ IMPERIAL</span></div><form class="search" id="search"><span>⌕</span><input id="query" placeholder="Buscar coordenadas X, Z"><button>IR</button></form></header>
+<nav class="tools" aria-label="Ferramentas cartográficas">
+<button data-open="layers" title="Camadas">▱</button><button data-open="markers" title="Marcadores">📍</button><button data-open="draw" title="Desenhar fronteiras e rotas">⌁</button><button data-open="legend" title="Legenda">ⓘ</button><button id="zoomIn" title="Aproximar">＋</button><button id="zoomOut" title="Afastar">−</button><button id="home" title="Visão inicial">◎</button>
+</nav>
+<section class="panel" id="panel"><div class="panelhead"><h2 id="panelTitle">Camadas</h2><button id="close">×</button></div><div id="panelBody"></div></section>
+<div id="notice">Carregando mapa-base…</div><div class="status"><i></i>MOTOR PRÓPRIO · TERRENO RULEREARTH</div><div class="coords" id="coords">X 4000 · Z -7500</div>
+</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+(()=> {
+'use strict';
+const $=id=>document.getElementById(id), notice=$('notice'), panel=$('panel');
+const map=L.map('map',{crs:L.CRS.Simple,minZoom:0,maxZoom:7,zoomControl:false,preferCanvas:true,zoomSnap:.25,zoomDelta:.5, inertia:true,worldCopyJump:false});
+const centerX=4000,centerZ=-7500, baseZoom=5;
+const toLatLng=(x,z)=>L.latLng(-2*Number(z),2*Number(x));
+const toWorld=ll=>({x:ll.lng/2,z:-ll.lat/2});
+map.setView(toLatLng(centerX,centerZ),baseZoom);
+const baseUrl='https://map.rulercraft.com/tiles/';
+function tileName(c){
+ const dz=c.z-baseZoom, tx=c.x, ty=-c.y;
+ const gx=Math.floor(tx/32), gy=Math.floor(ty/32);
+ const prefix=dz<0?'z'.repeat(-dz)+'_':'';
+ return baseUrl+'RulerEarth/flat/'+gx+'_'+gy+'/'+prefix+tx+'_'+ty+'.jpg';
+}
+const base=L.tileLayer('',{tileSize:128,minZoom:0,maxZoom:7,zoomOffset:0,keepBuffer:3,updateWhenIdle:true,updateWhenZooming:false,crossOrigin:true});
+base.getTileUrl=tileName;
+base.on('tileload',()=>{notice.style.display='none'});
+base.on('tileerror',()=>{notice.textContent='Os tiles não responderam no endereço previsto. O motor próprio está ativo, mas precisamos confirmar o caminho público dos arquivos do servidor.';notice.style.display='block'});
+base.addTo(map);
+const geometryLayer=L.layerGroup().addTo(map), markerLayer=L.layerGroup().addTo(map);
+const overlaysKey='satellite-map-geometries-v1', markersKey='mane-imperial-custom-markers-v1';
+const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function worldPoints(points){return points.map(p=>toLatLng(p.x,p.z))}
+function renderGeometry(){geometryLayer.clearLayers();let data=[];try{data=JSON.parse(localStorage.getItem(overlaysKey)||'[]')}catch{};for(const o of data){const pts=worldPoints(o.points||[]);if(pts.length<2)continue;let layer;if(o.closed&&pts.length>=3)layer=L.polygon(pts,{color:o.color||'#c6a45a',weight:2,fillColor:o.color||'#c6a45a',fillOpacity:.18,dashArray:o.type==='border'||o.type==='region'?'8 6':null});else layer=L.polyline(pts,{color:o.color||'#c6a45a',weight:['road','rail','trade','water'].includes(o.type)?4:2,dashArray:['border','region','trade'].includes(o.type)?'8 6':null});layer.bindTooltip(safe(o.name||'Elemento cartográfico'));layer.addTo(geometryLayer)}}
+function renderMarkers(){markerLayer.clearLayers();let data=[];try{data=JSON.parse(localStorage.getItem(markersKey)||'[]')}catch{};for(const m of data){const icon=L.divIcon({className:'custom-div-icon',html:'<span class="map-sticker">'+(m.image?'<img src="'+safe(m.image)+'" style="width:23px;height:23px;object-fit:contain">':safe(m.icon||'📍'))+'</span>',iconSize:[30,30],iconAnchor:[15,15]});L.marker(toLatLng(m.x,m.z),{icon}).bindPopup('<b>'+safe(m.name)+'</b><br>'+safe(m.category||'')+'<br>X '+safe(m.x)+' · Z '+safe(m.z)).addTo(markerLayer)}}
+renderGeometry();renderMarkers();
+map.on('move',()=>{const p=toWorld(map.getCenter());$('coords').textContent='X '+Math.round(p.x)+' · Z '+Math.round(p.z)});
+const views={Earth:{url:'flat',label:'Mapa principal'},Biomas:{url:'biomes',label:'Biomas'},'3D':{url:'3D',label:'Visualização 3D'}};
+function openPanel(key){panel.classList.add('open');document.querySelectorAll('[data-open]').forEach(b=>b.classList.toggle('active',b.dataset.open===key));const title=$('panelTitle'),body=$('panelBody');
+if(key==='layers'){title.textContent='Camadas cartográficas';body.innerHTML='<div class="eyebrow">Fonte do terreno</div><p class="muted">O motor e os controles são próprios. O terreno usa os arquivos públicos de mapa do mundo RulerEarth, quando o servidor permite acesso direto.</p><button class="option active" data-view="flat">🌍 <span>Mapa principal</span><b>ATIVO</b></button><button class="option" data-view="biomes">🌿 <span>Biomas</span></button><button class="option" data-view="3D">🏔 <span>Visualização 3D</span></button><div class="muted">A configuração pública confirma os mapas Earth, Biomes e 3D. A troca de fonte será ligada após validar os caminhos de tiles.</div>'}
+if(key==='markers'){title.textContent='Marcadores do mapa';let list=[];try{list=JSON.parse(localStorage.getItem(markersKey)||'[]')}catch{};body.innerHTML='<div class="eyebrow">Marcadores deste dispositivo</div><p class="muted">Os marcadores já salvos no editor anterior agora aparecem sobre o mapa e acompanham zoom e movimentação.</p>'+(list.length?list.map(m=>'<div class="listitem"><span>'+(m.icon||'📍')+'</span><span class="grow"><strong>'+safe(m.name)+'</strong><small>X '+m.x+' · Z '+m.z+'</small></span><button data-go="'+safe(m.id)+'">IR</button></div>').join(''):'<p class="muted">Nenhum marcador cadastrado ainda. Use o editor da versão anterior para criar marcadores; eles serão lidos automaticamente neste mapa.</p>')}
+if(key==='draw'){title.textContent='Editor cartográfico';body.innerHTML='<div class="eyebrow">Desenho direto no terreno</div><p class="muted">Escolha o tipo e toque no mapa para adicionar vértices. As geometrias são gravadas no mesmo armazenamento local usado pelo editor anterior.</p><label class="field">Nome</label><input id="drawName" placeholder="Nome da fronteira ou rota"><label class="field">Tipo</label><select id="drawType"><option value="border">Fronteira</option><option value="area">Área / território</option><option value="road">Estrada</option><option value="rail">Ferrovia</option><option value="trade">Rota comercial</option><option value="region">Região</option><option value="water">Via navegável</option></select><label class="field">Cor</label><input id="drawColor" type="color" value="#c6a45a"><div class="row"><button class="action" id="startDraw">COMEÇAR A DESENHAR</button><button class="action" id="finishDraw">CONCLUIR</button></div><button class="option" id="cancelDraw">Cancelar desenho</button><div class="muted" id="drawState">Nenhum desenho em andamento. Linhas precisam de 2 pontos; áreas precisam de 3.</div><div id="drawList"></div>'}
+if(key==='legend'){title.textContent='Legenda cartográfica';body.innerHTML='<div class="eyebrow">Convenções do Satélite</div><div class="listitem">🟨 <span class="grow">Fronteira / reivindicação</span></div><div class="listitem">🟩 <span class="grow">Área territorial</span></div><div class="listitem">🛣️ <span class="grow">Estrada / rota</span></div><div class="listitem">🚆 <span class="grow">Ferrovia</span></div><div class="listitem">⚓ <span class="grow">Via navegável</span></div><div class="listitem">🏰 <span class="grow">Cidade / fortificação</span></div><div class="listitem">📍 <span class="grow">Ponto de interesse</span></div><p class="muted">Os símbolos são convenções visuais. Só dados realmente cadastrados serão desenhados.</p>'}
+}
+let drawing=false,vertices=[],tempLine=null;
+function updateDrawState(){const s=$('drawState');if(s)s.textContent=drawing?'Desenho ativo · '+vertices.length+' vértice(s). Toque no mapa para adicionar pontos.':'Nenhum desenho em andamento.'}
+map.on('click',e=>{if(!drawing)return;const w=toWorld(e.latlng);vertices.push({x:Math.round(w.x),z:Math.round(w.z)});if(tempLine)geometryLayer.removeLayer(tempLine);tempLine=L.polyline(vertices.map(p=>toLatLng(p.x,p.z)),{color:$('drawColor')?.value||'#c6a45a',weight:3,dashArray:'5 5'}).addTo(geometryLayer);updateDrawState()});
+function startDrawing(){drawing=true;vertices=[];if(tempLine)geometryLayer.removeLayer(tempLine);tempLine=null;map.getContainer().style.cursor='crosshair';updateDrawState()}
+function finishDrawing(){if(!drawing)return;const type=$('drawType')?.value||'border',name=$('drawName')?.value.trim()||'Elemento sem nome';if(vertices.length<(type==='area'?3:2)){notice.textContent=type==='area'?'Uma área precisa de pelo menos 3 pontos.':'Adicione pelo menos 2 pontos.';notice.style.display='block';return}let list=[];try{list=JSON.parse(localStorage.getItem(overlaysKey)||'[]')}catch{};list.push({id:'map-'+Date.now(),name,type,typeLabel:type,color:$('drawColor')?.value||'#c6a45a',points:vertices,closed:type==='area',updatedAt:new Date().toISOString()});localStorage.setItem(overlaysKey,JSON.stringify(list));drawing=false;vertices=[];if(tempLine)geometryLayer.removeLayer(tempLine);tempLine=null;map.getContainer().style.cursor='';renderGeometry();updateDrawState();notice.textContent='Geometria salva e renderizada no mapa.';notice.style.display='block';setTimeout(()=>notice.style.display='none',2400)}
+function cancelDrawing(){drawing=false;vertices=[];if(tempLine)geometryLayer.removeLayer(tempLine);tempLine=null;map.getContainer().style.cursor='';updateDrawState()}
+panel.addEventListener('click',e=>{const v=e.target.closest('[data-view]');if(v){notice.textContent='A camada '+v.dataset.view+' será ativada quando seu caminho de tiles for validado.';notice.style.display='block';setTimeout(()=>notice.style.display='none',2500);return}const go=e.target.closest('[data-go]');if(go){let list=[];try{list=JSON.parse(localStorage.getItem(markersKey)||'[]')}catch{};const m=list.find(x=>x.id===go.dataset.go);if(m)map.setView(toLatLng(m.x,m.z),6);return}if(e.target.id==='startDraw')startDrawing();if(e.target.id==='finishDraw')finishDrawing();if(e.target.id==='cancelDraw')cancelDrawing()});
+document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>{const key=b.dataset.open;openPanel(key)}));
+$('close').onclick=()=>{panel.classList.remove('open');document.querySelectorAll('[data-open]').forEach(b=>b.classList.remove('active'))};
+$('zoomIn').onclick=()=>map.zoomIn(.5);$('zoomOut').onclick=()=>map.zoomOut(.5);$('home').onclick=()=>map.setView(toLatLng(centerX,centerZ),baseZoom);
+$('search').onsubmit=e=>{e.preventDefault();const m=$('query').value.trim().match(/^(-?\d+(?:\.\d+)?)\s*[,; ]\s*(-?\d+(?:\.\d+)?)$/);if(!m){notice.textContent='Digite as coordenadas no formato X, Z.';notice.style.display='block';return}map.setView(toLatLng(Number(m[1]),Number(m[2])),6);notice.style.display='none'};
+window.addEventListener('storage',e=>{if(e.key===overlaysKey)renderGeometry();if(e.key===markersKey)renderMarkers()});
+})();
+</script></body></html>
