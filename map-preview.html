@@ -149,21 +149,80 @@ button:focus-visible,input:focus-visible{outline:2px solid #b99b5c;outline-offse
 .markeractions button{border:1px solid #d8d1bf;background:#fffdf7;border-radius:6px;padding:5px 7px;color:#38513d;font-size:10px}
 .markerempty{padding:14px;text-align:center;color:#7c8579;font-size:11px;background:#f0ecdf;border-radius:9px}
 .markerrow button:hover{background:#e8eddf}
+
+/* Interface integral inspirada nas referências Azania — Satélite */
+#map{z-index:0}
+.az-topbar{position:absolute;z-index:10;left:16px;right:16px;top:14px;height:68px;display:flex;align-items:center;gap:18px;padding:8px 14px;background:#f8f5ebf2;border:1px solid #d9d0bd;box-shadow:0 7px 24px #07170f30;backdrop-filter:blur(15px)}
+.az-brand{height:100%;display:flex;align-items:center;gap:10px;min-width:205px;padding:0 10px;color:#263c2c}
+.az-crest{width:36px;height:36px;border:1px solid #b7a475;border-radius:50%;display:grid;place-items:center;font-size:21px;color:#31553b}
+.az-brand-main{font:15px Georgia,serif;letter-spacing:.18em;white-space:nowrap}
+.az-brand-main i{font-style:normal;color:#a4874c}
+.az-brand small{font:9px system-ui;letter-spacing:.22em;color:#667565;border-left:1px solid #d6cdbb;padding-left:12px}
+.az-search{position:relative;left:auto;top:auto;width:auto;flex:1;height:48px;box-shadow:none;border-radius:2px;background:#fbf9f1;border:1px solid #d9d1bf;padding:0 15px}
+.az-search button{width:35px;height:35px;padding:0;font-size:20px;border-radius:2px}
+.az-world{height:46px;min-width:142px;padding:0 14px;border:0;background:transparent;color:#344938;font-size:10px;letter-spacing:.16em;font-weight:700}
+.az-world span{margin-left:9px}
+.az-city-panel{position:absolute;z-index:8;left:0;top:96px;bottom:64px;width:min(390px,42vw);overflow:auto;padding:24px 22px 28px;background:#faf7ee;border-radius:0 22px 22px 0;box-shadow:8px 8px 32px #07170f35;color:#26382b}
+.az-panel-kicker{display:flex;align-items:center;gap:8px;font:700 10px system-ui;letter-spacing:.2em;color:#947b43}
+.az-panel-kicker i{width:11px;height:11px;background:#7acb7d;border:1px solid #398c4a;border-radius:50%}
+.az-city-panel h1{font:30px Georgia,serif;font-weight:400;margin:17px 0 7px;color:#182b20}
+.az-lead{font-size:13px;color:#70796d;line-height:1.6;margin:0 0 22px}
+.az-select-card{display:flex;align-items:center;gap:13px;padding:13px 0;border-top:1px solid #e2dac9;border-bottom:1px solid #e2dac9}
+.az-select-icon{width:52px;height:52px;display:grid;place-items:center;background:#e8e3d5;border:1px solid #d2c7ae;color:#31583b;font-size:26px}
+.az-select-card b,.az-select-card small{display:block}
+.az-select-card b{font:16px Georgia,serif;color:#273b2d}
+.az-select-card small{font-size:11px;color:#788174;line-height:1.5;margin-top:4px}
+.az-coords{display:flex;justify-content:space-between;gap:8px;padding:17px 0;border-bottom:1px solid #e2dac9}
+.az-coords span,.az-city-stats small{font-size:9px;letter-spacing:.18em;color:#8b8066}
+.az-coords b{font:12px ui-monospace,monospace;color:#455348}
+.az-city-stats{display:grid;grid-template-columns:1fr 1fr;gap:20px 12px;padding:20px 0}
+.az-city-stats small,.az-city-stats b{display:block}
+.az-city-stats b{font:16px Georgia,serif;margin-top:5px;color:#293d2f}
+.az-panel-note{padding:13px 14px;background:#edf0e5;border-left:3px solid #9aa979;color:#66715f;font-size:11px;line-height:1.6}
+.az-panel-action{width:100%;margin-top:17px;padding:14px 15px;text-align:left;border:1px solid #d6cfbd;background:#f5f1e7;color:#35543a;font-size:10px;letter-spacing:.13em;font-weight:700}
+.az-panel-action span{float:right;font-size:16px}
+.az-bottom-sheet{position:absolute;z-index:7;left:0;right:0;bottom:0;height:58px;display:flex;align-items:center;gap:10px;padding:8px 24px;background:#faf7eef0;border-top:1px solid #d8d0bf;box-shadow:0 -5px 20px #07170f20;backdrop-filter:blur(12px);color:#27392c}
+.az-sheet-grip{display:none}
+.az-bottom-sheet strong{font:18px Georgia,serif;font-weight:400}
+.az-bottom-sheet span{font-size:11px;color:#7b8276}
+.az-bottom-sheet button{margin-left:auto;border:0;background:transparent;color:#52654e;font-size:9px;letter-spacing:.17em;font-weight:700}
+.sidepanel{left:auto;right:82px;top:96px;transform:translateX(12px);width:min(410px,calc(100vw - 32px));max-height:calc(100dvh - 180px);border-radius:4px}
+.sidepanel.open{transform:translateX(0)}
+.rightbar{top:50%;right:16px}
+.mapfoot{left:auto;right:88px;bottom:72px}
+.mapstatus{display:none}
+@media(max-width:700px){
+ .az-topbar{left:8px;right:8px;top:8px;height:54px;gap:5px;padding:5px}
+ .az-brand{min-width:0;padding:0 4px;gap:6px}.az-crest{width:30px;height:30px;font-size:17px}
+ .az-brand-main{font-size:10px;letter-spacing:.1em}.az-brand small{display:none}
+ .az-search{height:40px;padding:0 8px}.az-search input{font-size:10px}.az-search button{width:27px;height:27px}
+ .az-world{min-width:65px;padding:0 4px;font-size:8px;letter-spacing:.04em}
+ .az-city-panel{top:70px;bottom:58px;width:min(340px,calc(100vw - 58px));padding:18px 15px;border-radius:0 16px 16px 0}
+ .az-city-panel h1{font-size:24px}
+ .az-coords{flex-direction:column}
+ .az-bottom-sheet{height:50px;padding:6px 12px}.az-bottom-sheet strong{font-size:14px}.az-bottom-sheet span{display:none}
+ .rightbar{right:7px;top:54%;padding:4px;gap:3px}.rbtn{width:37px;height:37px}
+ .sidepanel{right:53px;top:72px;width:min(300px,calc(100vw - 65px));max-height:calc(100dvh - 135px)}
+ .mapfoot{right:57px;bottom:56px;left:auto;max-width:60vw;font-size:7px}
+}
 </style></head><body><div id="app">
 <iframe id="map" title="Mapa mundial do RulerCraft" src="https://map.rulercraft.com/?worldname=RulerEarth&mapname=flat" loading="eager" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-<aside class="leftbar" id="leftbar">
- <div class="crest">♜</div><div class="vertical" id="verticalBrand">MANÉ IMPERIAL</div>
- <div class="leftnav">
-  <button class="navitem active" data-panel="overview">⌂ &nbsp; Visão geral</button>
-  <button class="navitem" data-panel="nations">♧ &nbsp; Nações e cidades</button>
-  <button class="navitem" data-panel="places">⌖ &nbsp; Lugares e coordenadas</button>
-  <button class="navitem" data-panel="events">⚑ &nbsp; Eventos e locais</button>
-  <button class="navitem" data-panel="about">ⓘ &nbsp; Sobre o Satélite</button>
- </div>
- <button class="collapse" id="collapse">›</button>
+<header class="az-topbar">
+ <div class="az-brand"><span class="az-crest">♜</span><span class="az-brand-main">MANÉ <i>IMPERIAL</i></span><small>SATÉLITE</small></div>
+ <form class="search az-search" id="searchForm"><span>⌕</span><input id="query" placeholder="Pesquisar cidades, nações, lugares, estradas, eventos"><button aria-label="Buscar">⌕</button></form>
+ <button class="az-world" id="signIn">RULEREARTH <span>⌄</span></button>
+</header>
+<aside class="az-city-panel" id="cityPanel">
+ <div class="az-panel-kicker"><i></i> MAPA MUNDIAL · RULERCRAFT</div>
+ <h1>Satélite de Mané Imperial</h1>
+ <p class="az-lead">Explore cidades, jogadores e territórios do mundo.</p>
+ <div class="az-select-card"><div class="az-select-icon">⌖</div><div><b>Nenhuma cidade selecionada</b><small>Escolha um local no mapa para consultar suas informações.</small></div></div>
+ <div class="az-coords"><span>COORDENADAS</span><b>X — &nbsp; Y — &nbsp; Z —</b></div>
+ <div class="az-city-stats"><div><small>MUNDO</small><b>RulerEarth</b></div><div><small>MOTOR</small><b>Dynmap</b></div><div><small>MAPAS</small><b>3 visualizações</b></div><div><small>ATUALIZAÇÃO</small><b>Tempo real*</b></div></div>
+ <div class="az-panel-note">Os dados de cidades, residentes e fronteiras serão exibidos quando a fonte do servidor os disponibilizar.</div>
+ <button class="az-panel-action" data-panel="layers">EXPLORAR CAMADAS <span>→</span></button>
 </aside>
-<form class="search" id="searchForm"><span>⌕</span><input id="query" placeholder="Pesquisar cidades, nações, lugares, estradas, eventos"><button>BUSCAR</button></form>
-<div class="topbrand"><span class="mini">♜</span> <span>MANÉ IMPERIAL</span> <span style="color:#b69a5d">SATÉLITE</span><button id="signIn">RULEREARTH</button></div>
+<div class="az-bottom-sheet"><div class="az-sheet-grip"></div><div><strong>Satélite de Mané Imperial</strong><span> Cartografia do mundo RulerCraft</span></div><button data-panel="overview">VISÃO GERAL</button></div>
 <nav class="rightbar" aria-label="Ferramentas do mapa">
  <button class="rbtn" data-panel="layers" title="Camadas">▱</button>
  <button class="rbtn" data-panel="players" title="Jogadores">♧</button>
