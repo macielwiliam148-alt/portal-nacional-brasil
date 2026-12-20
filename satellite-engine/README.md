@@ -1,69 +1,66 @@
 # Satélite de Mané Imperial — motor cartográfico próprio
 
-Esta pasta inicia a implementação independente do visualizador. Ela não substitui a página de teste existente e não altera a branch principal.
+Esta pasta documenta a implementação independente do visualizador. O trabalho ocorre na branch `feat/satelite-engine-foundation`; a branch principal e o portal de produção permanecem intactos.
 
 ## Arquitetura
 
 - **Frontend cartográfico:** aplicação própria, sem iframe da interface do RulerCraft.
-- **Base geográfica:** tiles raster gerados pelo Dynmap, consumidos diretamente como imagens quando a URL e o esquema de tiles forem confirmados.
-- **Dados dinâmicos:** endpoint de atualização Dynmap para mundo/jogadores/markers, somente se estiver publicamente acessível.
-- **Dados de cidades e territórios:** fonte separada (plugin/API/exportação autorizada). Não presumir que o Dynmap publique cidades, reivindicações, residentes ou diplomacia.
-- **Camadas do Satélite:** cidades, nomes, jogadores, marcadores personalizados, fronteiras e figurinhas/ícones ilustrados; cada camada pode ser ligada/desligada.
-- **Biblioteca de figurinhas:** conjunto de ícones visuais selecionáveis para representar capitais, cidades, vilas, castelos, portos, aeroportos, estações, estradas, comércio, governo, monumentos, recursos, eventos e pontos de interesse.
-- **Figurinhas de jogadores:** cabeças/skins do Minecraft com nome e estado online, quando esses dados estiverem disponíveis.
-- **Marcadores ilustrados personalizados:** permitir escolher um ícone da biblioteca ou enviar uma imagem PNG/WebP, definir título, categoria, descrição e coordenadas X/Z; mover, editar, ocultar e excluir.
-- **Estilo visual:** ícones com silhuetas legíveis em diferentes níveis de zoom; agrupamento automático quando muitos marcadores estiverem próximos; legenda para mostrar o significado de cada símbolo.
+- **Base geográfica:** tiles raster do Dynmap, consumidos diretamente como imagens quando a rota pública for validada.
+- **Dados dinâmicos:** endpoint de atualização Dynmap para mundo, jogadores e markers, somente se estiver publicamente acessível.
+- **Dados territoriais:** fonte separada (plugin/API/exportação autorizada). O Dynmap não deve ser tratado como fonte automática de cidades, reivindicações, residentes ou diplomacia.
+- **Camadas próprias:** cidades, nomes, jogadores, marcadores personalizados, fronteiras e figurinhas/ícones ilustrados.
+- **Biblioteca de ícones:** capitais, cidades, vilas, castelos, portos, estações, estradas, comércio, governo, monumentos, recursos, eventos e pontos de interesse.
+- **Marcadores:** título, categoria, descrição, coordenadas X/Z; criar, mover, editar, ocultar e excluir.
+- **Estilo:** paleta creme, verde-floresta e dourado; símbolos legíveis em diferentes níveis de zoom e legenda.
 
-## Descoberta técnica confirmada
+## Descoberta técnica do Dynmap
 
-O Dynmap documenta:
-- configuração pública em `up/configuration`;
-- atualização por mundo via URL configurável, por padrão `up/world/{world}/{timestamp}`;
-- diretórios de tiles e markers configuráveis;
-- markers organizados em conjuntos, com ícones, áreas e polilinhas.
+A configuração pública do RulerCraft informa:
+- Mundo: `RulerEarth`.
+- Centro: X=4000, Z=-7500.
+- Mapa Earth: prefixo `flat`, formato JPG, `mapzoomout=5`, `mapzoomin=2`, `tilescale=0`.
+- Mapa Biomes: prefixo `biomes`, `mapzoomout=4`, `mapzoomin=0`.
+- Matriz `worldtomap` do Earth: Xmap=2X e Ymap=-2Z+1.
 
-Referências:
-- https://dynmap.wiki.gg/wiki/Configuration.txt
-- https://dynmap.wiki.gg/wiki/Using_Markers
+A configuração consultada confirma a projeção e os limites de zoom, mas não revela de forma conclusiva o valor efetivo de `url.tiles` nem prova que os JPGs estejam acessíveis pelo caminho padrão.
 
-## Integração da projeção e dos tiles (20/12/2026)
+## Projeção e zoom do protótipo
 
-A implementação de `satellite-v2.html` agora segue o comportamento do código-fonte público do Dynmap (`HDProjection`, `HDMapType` e `DynmapTileLayer`), em vez de tratar o zoom Leaflet como se fosse diretamente o prefixo do tile.
+O arquivo `satellite-v2.html` usa Leaflet com `L.CRS.Simple`. A conversão correta derivada da matriz pública do Dynmap é:
 
-Para o mapa Earth do RulerCraft, a configuração pública informa `mapzoomout=5`, `mapzoomin=2`, `tilescale=0`, `tileSize=128` e matriz `worldtomap` com Xmap=2X e Ymap=-2Z. A transformação de coordenadas do mundo para o Leaflet CRS.Simple é, portanto:
+- `lng = 2 * X`
+- `lat = 2 * Z - 1`
+- Inversa: `X = lng / 2`, `Z = (lat + 1) / 2`
 
-- `lng = X / 16`
-- `lat = -4 - Z / 16`
+O mapa Earth usa zoom Leaflet de -5 a +2: cinco níveis de afastamento abaixo do zoom-base 0 e dois níveis de aproximação acima dele. Biomes usa -4 a 0. Em zoom negativo, o nome do tile recebe o prefixo `z_` repetido conforme o nível de afastamento. As coordenadas de tile do Leaflet já incorporam a escala do zoom; por isso, não devem ser multiplicadas novamente por `2^zoomOutLevel`. O índice de diretório agrupa tiles em blocos de 32×32, com Y invertido para o padrão de armazenamento do Dynmap.
 
-O zoom Leaflet segue o intervalo 0–7 (5 níveis nativos de zoom-out + 2 níveis de zoom-in). Para cada tile, o motor calcula `zoomOutLevel = max(0, mapzoomout - leafletZoom)`, multiplica as coordenadas de tile por `2^zoomOutLevel`, inverte Y para o sistema HD e aplica o prefixo `z_` repetido conforme o nível de zoom-out. Biomes usa `mapzoomout=4` e `mapzoomin=0`.
+## Diagnóstico no navegador
 
-## Diagnóstico de tiles no navegador
+O botão de engrenagem abre um teste 3×3 de imagens ao redor do centro atual. Ele informa quantas imagens carregaram e mostra os caminhos solicitados. O teste usa o carregamento de imagem do navegador, portanto não depende de ler os bytes da imagem via JavaScript.
 
-O protótipo agora tem um botão de diagnóstico (ícone de engrenagem) que solicita um conjunto 3×3 de tiles em torno do centro atual e informa quantas imagens carregaram, exibindo também os caminhos usados. Isso permite verificar a entrega de imagens no próprio navegador do usuário, mesmo quando ferramentas externas não conseguem ler a resposta binária.
-
-O cliente Dynmap obtém a rota-base por `url.tiles`; quando ela não é sobrescrita, o armazenamento FileTree usa `tiles/`, enquanto outros armazenamentos podem fornecer endpoints diferentes (por exemplo, PHP para SQLite/MySQL). O JSON público de configuração consultado não expõe o valor efetivo de `url.tiles`, então a rota `/tiles/` permanece uma hipótese a confirmar no browser.
-
-**Ainda pendente:** validar em navegador se o host realmente serve os JPGs em `/tiles/RulerEarth/flat/...` e confirmar a posição visual com um ponto conhecido. A configuração pública e o código-fonte do Dynmap confirmam a matemática e o padrão de nomes, mas não comprovam que o host disponibilize diretamente cada arquivo de tile.
+O padrão de armazenamento em arquivos do Dynmap costuma usar `tiles/<world>/<prefix>/<chunkX>_<chunkY>/<zoomPrefix><x>_<y>.<format>`. Entretanto, o host pode configurar outra rota ou outro backend. O caminho `/tiles/` continua pendente de confirmação no navegador.
 
 ## Regras de integração
 
-1. Não carregar a página HTML do Dynmap em iframe.
-2. Não adivinhar o padrão de URL dos tiles. Ler a configuração real e validar uma imagem tile HTTP 200 antes de criar o adaptador.
-3. Não exibir jogadores/cidades fictícios como dados reais.
-4. Tratar CORS: se o host não permitir acesso cross-origin, usar um proxy backend próprio apenas para recursos públicos permitidos; nunca armazenar credenciais do servidor no navegador.
-5. Não iniciar requisições agressivas nem tentar renderização completa do mundo. Carregar somente a área visível e aplicar cache.
-6. Manter a versão atual do Satélite e o portal principal intactos até o novo motor passar nos testes.
+1. Não carregar a página do Dynmap em iframe.
+2. Não afirmar que os tiles estão funcionando antes de confirmar o carregamento de uma imagem real.
+3. Não exibir jogadores, cidades ou fronteiras fictícios como dados reais.
+4. Se houver restrição de acesso cross-origin, avaliar um proxy próprio apenas para recursos públicos autorizados; nunca colocar credenciais do servidor no navegador.
+5. Carregar apenas a área visível e aplicar cache; evitar requisições excessivas.
+6. Manter a versão atual do portal e a branch principal intactas até o novo motor passar nos testes.
 
 ## Etapas
 
 - [x] Criar branch isolada de desenvolvimento.
 - [x] Registrar arquitetura e fontes de dados esperadas.
-- [ ] Validar endpoint de configuração e atualização do RulerCraft.
-- [ ] Validar uma URL real de tile para Earth (a configuração foi lida; o host não permitiu confirmar a resposta binária do JPG pelas ferramentas disponíveis).
-- [x] Criar protótipo separado `satellite-v2.html`, sem iframe, com mapa Leaflet/CRS.Simple, zoom/pan próprios e conversão X/Z baseada na matriz pública `worldtomap`.
-- [x] Conectar os editores locais existentes: geometrias e marcadores passam a ser desenhados sobre a superfície cartográfica do protótipo.
-- [ ] Confirmar tiles reais, ajuste fino de zoom/prefixo e posicionamento com pontos conhecidos.
-- [ ] Adicionar overlays para jogadores e markers nativos reais.
-- [ ] Conectar dados territoriais somente quando houver fonte verificável.
+- [x] Criar protótipo separado `satellite-v2.html`, sem iframe.
+- [x] Integrar camadas locais de geometrias e marcadores.
+- [x] Implementar diagnóstico de carregamento de tiles no navegador.
+- [x] Corrigir a projeção X/Z a partir da matriz pública do Dynmap.
+- [x] Alinhar os níveis de zoom Earth e Biomes com a configuração pública.
+- [ ] Confirmar a URL pública efetiva dos tiles e carregar imagens reais.
+- [ ] Validar o alinhamento com pontos conhecidos do mundo.
+- [ ] Integrar jogadores e markers nativos reais, se publicados pelo servidor.
+- [ ] Conectar dados territoriais a uma fonte verificável.
 - [ ] Testar desempenho em tablet e desktop.
-\n\n## Protótipo independente (20/12/2026)\n\nO arquivo `../satellite-v2.html` inicia um motor de mapa próprio. Ele não carrega o HTML do Dynmap em iframe: usa Leaflet para controlar a navegação e solicita imagens de tiles diretamente. Também lê os registros locais já criados pelos editores anteriores e os desenha como polígonos, linhas e marcadores georreferenciados.\n\n**Limitação atual:** o endereço/padrão exato dos tiles ainda não foi confirmado com uma resposta HTTP de imagem. Portanto, a página é um protótipo técnico e pode mostrar aviso de tiles indisponíveis até validarmos a URL com o servidor. A interface própria, a navegação e as camadas locais já estão implementadas no código, mas isso não equivale a mapa publicado ou totalmente funcional.\n\n\n**Validação pendente:** abrir `satellite-v2.html` em um ambiente publicado e verificar se a requisição do tile central retorna imagem. Se falhar, conferir a rota pública configurada em `url.tiles`, o armazenamento (`file`, SQLite ou MySQL) e as permissões do host; não presumir que o caminho padrão seja público.\n
+- [ ] Implementar a projeção 3D separadamente, sem misturá-la à transformação plana.
