@@ -37,6 +37,12 @@ Para o mapa Earth do RulerCraft, a configuração pública informa `mapzoomout=5
 
 O zoom Leaflet segue o intervalo 0–7 (5 níveis nativos de zoom-out + 2 níveis de zoom-in). Para cada tile, o motor calcula `zoomOutLevel = max(0, mapzoomout - leafletZoom)`, multiplica as coordenadas de tile por `2^zoomOutLevel`, inverte Y para o sistema HD e aplica o prefixo `z_` repetido conforme o nível de zoom-out. Biomes usa `mapzoomout=4` e `mapzoomin=0`.
 
+## Diagnóstico de tiles no navegador
+
+O protótipo agora tem um botão de diagnóstico (ícone de engrenagem) que solicita um conjunto 3×3 de tiles em torno do centro atual e informa quantas imagens carregaram, exibindo também os caminhos usados. Isso permite verificar a entrega de imagens no próprio navegador do usuário, mesmo quando ferramentas externas não conseguem ler a resposta binária.
+
+O cliente Dynmap obtém a rota-base por `url.tiles`; quando ela não é sobrescrita, o armazenamento FileTree usa `tiles/`, enquanto outros armazenamentos podem fornecer endpoints diferentes (por exemplo, PHP para SQLite/MySQL). O JSON público de configuração consultado não expõe o valor efetivo de `url.tiles`, então a rota `/tiles/` permanece uma hipótese a confirmar no browser.
+
 **Ainda pendente:** validar em navegador se o host realmente serve os JPGs em `/tiles/RulerEarth/flat/...` e confirmar a posição visual com um ponto conhecido. A configuração pública e o código-fonte do Dynmap confirmam a matemática e o padrão de nomes, mas não comprovam que o host disponibilize diretamente cada arquivo de tile.
 
 ## Regras de integração
