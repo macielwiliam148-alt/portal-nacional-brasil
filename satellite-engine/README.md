@@ -40,8 +40,11 @@ Referências:
 - [x] Criar branch isolada de desenvolvimento.
 - [x] Registrar arquitetura e fontes de dados esperadas.
 - [ ] Validar endpoint de configuração e atualização do RulerCraft.
-- [ ] Descobrir e validar uma URL real de tile para Earth.
-- [ ] Implementar renderização por tiles e transformação coordenadas Minecraft ↔ tela.
-- [ ] Adicionar overlays para jogadores e markers reais.
+- [ ] Validar uma URL real de tile para Earth (o padrão Dynmap foi implementado como hipótese técnica, ainda sem confirmação HTTP).
+- [x] Criar protótipo separado `satellite-v2.html`, sem iframe, com mapa Leaflet/CRS.Simple, zoom/pan próprios e conversão X/Z baseada na matriz pública `worldtomap`.
+- [x] Conectar os editores locais existentes: geometrias e marcadores passam a ser desenhados sobre a superfície cartográfica do protótipo.
+- [ ] Confirmar tiles reais, ajuste fino de zoom/prefixo e posicionamento com pontos conhecidos.
+- [ ] Adicionar overlays para jogadores e markers nativos reais.
 - [ ] Conectar dados territoriais somente quando houver fonte verificável.
 - [ ] Testar desempenho em tablet e desktop.
+\n\n## Protótipo independente (20/12/2026)\n\nO arquivo `../satellite-v2.html` inicia um motor de mapa próprio. Ele não carrega o HTML do Dynmap em iframe: usa Leaflet para controlar a navegação e solicita imagens de tiles diretamente. Também lê os registros locais já criados pelos editores anteriores e os desenha como polígonos, linhas e marcadores georreferenciados.\n\n**Limitação atual:** o endereço/padrão exato dos tiles ainda não foi confirmado com uma resposta HTTP de imagem. Portanto, a página é um protótipo técnico e pode mostrar aviso de tiles indisponíveis até validarmos a URL com o servidor. A interface própria, a navegação e as camadas locais já estão implementadas no código, mas isso não equivale a mapa publicado ou totalmente funcional.\n
