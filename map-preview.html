@@ -76,13 +76,14 @@ about:['Sobre o Satélite de Mané Imperial','<div class="eyebrow">Cartografia e
 function show(k){const v=content[k]||content.overview;$('panelTitle').textContent=v[0];$('panelBody').innerHTML=v[1];panel.classList.add('open');document.querySelectorAll('[data-panel]').forEach(b=>b.classList.toggle('active',b.dataset.panel===k))}
 function toast(t){$('toast').textContent=t;$('toast').classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').classList.remove('show'),2200)}
 function load(extra={}){const p=new URLSearchParams({worldname:'RulerEarth',mapname,...extra});frame.src='https://map.rulercraft.com/?'+p.toString()}
+function changeZoom(delta){const current=new URL(frame.src);const currentZoom=Number(current.searchParams.get('zoom')??zoom??0);zoom=Math.max(-2,Math.min(5,currentZoom+delta));current.searchParams.set('worldname','RulerEarth');current.searchParams.set('zoom',String(zoom));frame.src=current.toString();toast(delta>0?'Aproximando mapa · nível '+zoom:'Afastando mapa · nível '+zoom)}
 document.querySelectorAll('[data-panel]').forEach(b=>b.onclick=()=>show(b.dataset.panel));
 $('panelClose').onclick=()=>panel.classList.remove('open');
 $('collapse').onclick=()=>{const expanded=$('leftbar').classList.toggle('expanded');$('collapse').textContent=expanded?'‹':'›'};
 $('searchForm').onsubmit=e=>{e.preventDefault();const q=$('query').value.trim();if(!q)return;const m=q.match(/^(-?\d+(?:\.\d+)?)\s*[,; ]\s*(-?\d+(?:\.\d+)?)$/);if(m){load({x:m[1],z:m[2],y:64,zoom:3});show('places')}else{show('players');setTimeout(()=>{const i=$('playerName');if(i)i.value=q},0)}};
 $('panelBody').addEventListener('input',e=>{if(e.target.id==='legendFilter'){const q=e.target.value.toLocaleLowerCase('pt-BR');$('panelBody').querySelectorAll('.legenditem').forEach(item=>item.hidden=!item.textContent.toLocaleLowerCase('pt-BR').includes(q));$('panelBody').querySelectorAll('.legendgroup').forEach(group=>group.hidden=!group.querySelector('.legenditem:not([hidden])'));}});
 $('panelBody').addEventListener('click',e=>{const b=e.target.closest('[data-map]');if(b){mapname=b.dataset.map;load({mapname});toast('Mapa alterado: '+mapname)}if(e.target.id==='followPlayer'){const n=$('playerName').value.trim();if(n)load({playername:n});else toast('Digite o nome do jogador')}if(e.target.id==='goCoords'){const x=$('xCoord').value,z=$('zCoord').value;if(x!==''&&z!=='')load({x,z,y:64,zoom:3});else toast('Informe X e Z')}});
-$('zoomIn').onclick=()=>{zoom=Math.min(5,zoom+1);load({zoom})};$('zoomOut').onclick=()=>{zoom=Math.max(0,zoom-1);load({zoom})};$('worldView').onclick=()=>{zoom=0;mapname='flat';load({zoom:0,mapname:'flat'});toast('Visão global')};
+$('zoomIn').addEventListener('click',()=>changeZoom(1));$('zoomOut').addEventListener('click',()=>changeZoom(-1));$('worldView').onclick=()=>{zoom=0;mapname='flat';load({zoom:0,mapname:'flat'});toast('Visão global')};
 $('signIn').onclick=()=>toast('Acesso de conta será configurado em uma etapa própria.');
 const params=new URLSearchParams(location.search);if(params.has('x')&&params.has('z'))load({x:params.get('x'),z:params.get('z'),zoom:params.get('zoom')||3});show('overview');
 })();
