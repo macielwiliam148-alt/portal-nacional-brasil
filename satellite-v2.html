@@ -45,17 +45,17 @@ const toWorld=ll=>({x:ll.lng/2,z:(ll.lat+1)/2});
 map.setView(toLatLng(centerX,centerZ),0);
 const baseUrl='https://map.rulercraft.com/tiles/';
 let activeMap={world:'RulerEarth',prefix:'flat',name:'Earth',mapzoomout:5,mapzoomin:2,minZoom:-5,maxZoom:2};
-function tileName(c){
- // Leaflet usa zoom 0 como escala-base. Zooms negativos correspondem
- // aos níveis de afastamento do Dynmap; coords já contém a escala correta.
- const zoomOutLevel=Math.max(0,-c.z), tx=c.x, ty=c.y;
- const gx=Math.floor(tx/32), gy=Math.floor(ty/32);
+function tileName(c,dynmapZoom){
+ // Dynmap armazena Y no sentido oposto ao eixo de pixels do Leaflet.
+ // A estrutura oficial usa coordenadas de tile em grupos de 32 e prefixos z por nível.
+ const tx=c.x, ty=-c.y, zoomOutLevel=Math.max(0,Math.floor(Number(dynmapZoom)||0));
+ const gx=tx>>5, gy=ty>>5;
  const prefix=zoomOutLevel===0?'':'z'.repeat(zoomOutLevel)+'_';
  return baseUrl+activeMap.world+'/'+activeMap.prefix+'/'+gx+'_'+gy+'/'+prefix+tx+'_'+ty+'.jpg';
 }
 function makeBase(){
- const layer=L.tileLayer('',{tileSize:128,minZoom:activeMap.minZoom,maxZoom:activeMap.maxZoom,maxNativeZoom:activeMap.mapzoomout,zoomReverse:true,zoomOffset:0,keepBuffer:3,updateWhenIdle:true,updateWhenZooming:false,crossOrigin:true});
- layer.getTileUrl=tileName;
+ const layer=L.tileLayer('',{tileSize:128,minZoom:activeMap.minZoom,maxZoom:activeMap.maxZoom,maxNativeZoom:activeMap.mapzoomout+activeMap.mapzoomin,zoomReverse:true,zoomOffset:0,keepBuffer:3,updateWhenIdle:true,updateWhenZooming:false,crossOrigin:true});
+ layer.getTileUrl=function(coords){return tileName(coords,this._getZoomForUrl())};
  layer.on('tileload',()=>{notice.style.display='none'});
  layer.on('tileerror',()=>{notice.textContent='Não foi possível carregar este tile. O padrão agora segue a configuração real do Dynmap; precisamos confirmar se o servidor expõe os arquivos diretamente.';notice.style.display='block'});
  return layer;
@@ -108,7 +108,7 @@ async function loadLivePlayers(){
   list.innerHTML='<p class="muted">A configuração pública confirma que o Dynmap possui um endpoint de atualização padrão, mas a resposta ainda precisa ser validada no navegador. Os marcadores locais continuam funcionando normalmente.</p>';
  }
 }
-function runTileDiagnostic(){const out=$('diagResult'),urls=$('diagUrls');if(!out||!urls)return;out.textContent='Testando imagens…';urls.innerHTML='';const z=map.getZoom(),p=map.project(map.getCenter(),z),cx=Math.floor(p.x/128),cy=Math.floor(p.y/128);let pending=9,loaded=0,failed=0;for(let dy=-1;dy<=1;dy++){for(let dx=-1;dx<=1;dx++){const coords={x:cx+dx,y:cy+dy,z},url=tileName(coords),row=document.createElement('div');row.className='listitem';row.innerHTML='<span class="grow">'+safe(url.replace(baseUrl,''))+'</span><small>AGUARDANDO</small>';urls.appendChild(row);const img=new Image();img.onload=()=>{loaded++;row.lastElementChild.textContent=img.naturalWidth+'×'+img.naturalHeight;row.lastElementChild.style.color='#27623b';done()};img.onerror=()=>{failed++;row.lastElementChild.textContent='FALHOU';row.lastElementChild.style.color='#a34b3c';done()};img.src=url;}}function done(){pending--;if(pending===0){out.textContent='Resultado: '+loaded+' tile(s) carregados e '+failed+' falha(s).';$('diagMeta').textContent='Camada: '+activeMap.name+' · Zoom: '+z+' · Centro tile: '+cx+', '+cy;}}}
+function runTileDiagnostic(){const out=$('diagResult'),urls=$('diagUrls');if(!out||!urls)return;out.textContent='Testando imagens…';urls.innerHTML='';const z=map.getZoom(),p=map.project(map.getCenter(),z),cx=Math.floor(p.x/128),cy=Math.floor(p.y/128);let pending=9,loaded=0,failed=0;for(let dy=-1;dy<=1;dy++){for(let dx=-1;dx<=1;dx++){const coords={x:cx+dx,y:cy+dy,z},url=tileName(coords,base._getZoomForUrl()),row=document.createElement('div');row.className='listitem';row.innerHTML='<span class="grow">'+safe(url.replace(baseUrl,''))+'</span><small>AGUARDANDO</small>';urls.appendChild(row);const img=new Image();img.onload=()=>{loaded++;row.lastElementChild.textContent=img.naturalWidth+'×'+img.naturalHeight;row.lastElementChild.style.color='#27623b';done()};img.onerror=()=>{failed++;row.lastElementChild.textContent='FALHOU';row.lastElementChild.style.color='#a34b3c';done()};img.src=url;}}function done(){pending--;if(pending===0){out.textContent='Resultado: '+loaded+' tile(s) carregados e '+failed+' falha(s).';$('diagMeta').textContent='Camada: '+activeMap.name+' · Zoom: '+z+' · Centro tile: '+cx+', '+cy;}}}
 panel.addEventListener('click',e=>{if(e.target.id==='loadPlayers')loadLivePlayers();if(e.target.id==='runTileTest')runTileDiagnostic();const v=e.target.closest('[data-view]');if(v){if(v.dataset.view==='flat'){switchBase('Earth')}else if(v.dataset.view==='biomes'){switchBase('Biomas')}else{return}panel.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b===v));notice.textContent='Camada '+(v.dataset.view==='flat'?'Earth':'Biomas')+' selecionada.';notice.style.display='block';setTimeout(()=>notice.style.display='none',1800);return}const go=e.target.closest('[data-go]');if(go){let list=[];try{list=JSON.parse(localStorage.getItem(markersKey)||'[]')}catch{};const m=list.find(x=>x.id===go.dataset.go);if(m)map.setView(toLatLng(m.x,m.z),Math.min(activeMap.maxZoom,Math.max(0,map.getZoom())));return}if(e.target.id==='startDraw')startDrawing();if(e.target.id==='finishDraw')finishDrawing();if(e.target.id==='cancelDraw')cancelDrawing()});
 document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>{const key=b.dataset.open;openPanel(key)}));
 $('close').onclick=()=>{panel.classList.remove('open');document.querySelectorAll('[data-open]').forEach(b=>b.classList.remove('active'))};
