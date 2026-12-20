@@ -37,22 +37,25 @@ header{position:absolute;z-index:500;top:14px;left:88px;right:14px;display:flex;
 (()=> {
 'use strict';
 const $=id=>document.getElementById(id), notice=$('notice'), panel=$('panel');
-const map=L.map('map',{crs:L.CRS.Simple,minZoom:-5,maxZoom:2,zoomControl:false,preferCanvas:true,zoomSnap:1,zoomDelta:1,inertia:true,worldCopyJump:false});
+const map=L.map('map',{crs:L.CRS.Simple,minZoom:0,maxZoom:7,zoomControl:false,preferCanvas:true,zoomSnap:1,zoomDelta:1,inertia:true,worldCopyJump:false});
 const centerX=4000,centerZ=-7500,baseZoom=0;
 // Transformação extraída do worldtomap público do Dynmap: Xmap=2*X e Ymap=-2*Z.
-const toLatLng=(x,z)=>L.latLng(-2*Number(z),2*Number(x));
-const toWorld=ll=>({x:ll.lng/2,z:-ll.lat/2});
+const toLatLng=(x,z)=>L.latLng(-4-Number(z)/16,Number(x)/16);
+const toWorld=ll=>({x:ll.lng*16,z:-(ll.lat+4)*16});
 map.setView(toLatLng(centerX,centerZ),0);
 const baseUrl='https://map.rulercraft.com/tiles/';
-let activeMap={world:'RulerEarth',prefix:'flat',name:'Earth',minZoom:-5,maxZoom:2};
+let activeMap={world:'RulerEarth',prefix:'flat',name:'Earth',mapzoomout:5,mapzoomin:2,minZoom:0,maxZoom:7};
 function tileName(c){
- const tx=c.x, ty=-c.y, zoom=Math.round(c.z);
+ // Reproduz o cálculo oficial do HDMapType: o zoom 0 é o mais afastado;
+ // cada nível até mapzoomout agrega tiles em blocos 2x2.
+ const zoomOutLevel=Math.max(0,activeMap.mapzoomout-c.z);
+ const scale=1<<zoomOutLevel, tx=scale*c.x, ty=-scale*c.y;
  const gx=Math.floor(tx/32), gy=Math.floor(ty/32);
- const prefix=zoom<0?'z'.repeat(-zoom)+'_':'';
+ const prefix=zoomOutLevel===0?'':'z'.repeat(zoomOutLevel)+'_';
  return baseUrl+activeMap.world+'/'+activeMap.prefix+'/'+gx+'_'+gy+'/'+prefix+tx+'_'+ty+'.jpg';
 }
 function makeBase(){
- const layer=L.tileLayer('',{tileSize:128,minZoom:activeMap.minZoom,maxZoom:activeMap.maxZoom,zoomOffset:0,keepBuffer:3,updateWhenIdle:true,updateWhenZooming:false,crossOrigin:true});
+ const layer=L.tileLayer('',{tileSize:128,minZoom:activeMap.minZoom,maxZoom:activeMap.maxZoom,maxNativeZoom:activeMap.mapzoomout,zoomReverse:true,zoomOffset:0,keepBuffer:3,updateWhenIdle:true,updateWhenZooming:false,crossOrigin:true});
  layer.getTileUrl=tileName;
  layer.on('tileload',()=>{notice.style.display='none'});
  layer.on('tileerror',()=>{notice.textContent='Não foi possível carregar este tile. O padrão agora segue a configuração real do Dynmap; precisamos confirmar se o servidor expõe os arquivos diretamente.';notice.style.display='block'});
@@ -67,8 +70,8 @@ function renderGeometry(){geometryLayer.clearLayers();let data=[];try{data=JSON.
 function renderMarkers(){markerLayer.clearLayers();let data=[];try{data=JSON.parse(localStorage.getItem(markersKey)||'[]')}catch{};for(const m of data){const icon=L.divIcon({className:'custom-div-icon',html:'<span class="map-sticker">'+(m.image?'<img src="'+safe(m.image)+'" style="width:23px;height:23px;object-fit:contain">':safe(m.icon||'📍'))+'</span>',iconSize:[30,30],iconAnchor:[15,15]});L.marker(toLatLng(m.x,m.z),{icon}).bindPopup('<b>'+safe(m.name)+'</b><br>'+safe(m.category||'')+'<br>X '+safe(m.x)+' · Z '+safe(m.z)).addTo(markerLayer)}}
 renderGeometry();renderMarkers();
 map.on('move',()=>{const p=toWorld(map.getCenter());$('coords').textContent='X '+Math.round(p.x)+' · Z '+Math.round(p.z)});
-const views={Earth:{prefix:'flat',label:'Mapa principal',minZoom:-5,maxZoom:2},Biomas:{prefix:'biomes',label:'Biomas',minZoom:-4,maxZoom:0}};
-function switchBase(key){const v=views[key];if(!v)return;map.removeLayer(base);activeMap={world:'RulerEarth',prefix:v.prefix,name:key,minZoom:v.minZoom,maxZoom:v.maxZoom};map.setMinZoom(v.minZoom);map.setMaxZoom(v.maxZoom);map.setZoom(Math.max(v.minZoom,Math.min(v.maxZoom,map.getZoom())));base=makeBase();base.addTo(map);}
+const views={Earth:{prefix:'flat',label:'Mapa principal',mapzoomout:5,mapzoomin:2,minZoom:0,maxZoom:7},Biomas:{prefix:'biomes',label:'Biomas',mapzoomout:4,mapzoomin:0,minZoom:0,maxZoom:4}};
+function switchBase(key){const v=views[key];if(!v)return;map.removeLayer(base);activeMap={world:'RulerEarth',prefix:v.prefix,name:key,mapzoomout:v.mapzoomout,mapzoomin:v.mapzoomin,minZoom:v.minZoom,maxZoom:v.maxZoom};map.setMinZoom(v.minZoom);map.setMaxZoom(v.maxZoom);map.setZoom(Math.max(v.minZoom,Math.min(v.maxZoom,map.getZoom())));base=makeBase();base.addTo(map);}
 function openPanel(key){panel.classList.add('open');document.querySelectorAll('[data-open]').forEach(b=>b.classList.toggle('active',b.dataset.open===key));const title=$('panelTitle'),body=$('panelBody');
 if(key==='layers'){title.textContent='Camadas cartográficas';body.innerHTML='<div class="eyebrow">Fonte do terreno</div><p class="muted">O motor e os controles são próprios. O terreno usa os arquivos públicos de mapa do mundo RulerEarth, quando o servidor permite acesso direto.</p><button class="option active" data-view="flat">🌍 <span>Mapa principal</span><b>ATIVO</b></button><button class="option" data-view="biomes">🌿 <span>Biomas</span></button><div class="muted">A configuração pública confirma Earth e Biomes com a mesma transformação cartográfica. A vista 3D usa outra projeção e será integrada em uma etapa própria.</div>'}
 if(key==='markers'){title.textContent='Marcadores do mapa';let list=[];try{list=JSON.parse(localStorage.getItem(markersKey)||'[]')}catch{};body.innerHTML='<div class="eyebrow">Marcadores deste dispositivo</div><p class="muted">Os marcadores já salvos no editor anterior agora aparecem sobre o mapa e acompanham zoom e movimentação.</p>'+(list.length?list.map(m=>'<div class="listitem"><span>'+(m.icon||'📍')+'</span><span class="grow"><strong>'+safe(m.name)+'</strong><small>X '+m.x+' · Z '+m.z+'</small></span><button data-go="'+safe(m.id)+'">IR</button></div>').join(''):'<p class="muted">Nenhum marcador cadastrado ainda. Use o editor da versão anterior para criar marcadores; eles serão lidos automaticamente neste mapa.</p>')}
@@ -81,7 +84,7 @@ map.on('click',e=>{if(!drawing)return;const w=toWorld(e.latlng);vertices.push({x
 function startDrawing(){drawing=true;vertices=[];if(tempLine)geometryLayer.removeLayer(tempLine);tempLine=null;map.getContainer().style.cursor='crosshair';updateDrawState()}
 function finishDrawing(){if(!drawing)return;const type=$('drawType')?.value||'border',name=$('drawName')?.value.trim()||'Elemento sem nome',closed=['area','region'].includes(type);if(vertices.length<(closed?3:2)){notice.textContent=type==='area'?'Uma área precisa de pelo menos 3 pontos.':'Adicione pelo menos 2 pontos.';notice.style.display='block';return}let list=[];try{list=JSON.parse(localStorage.getItem(overlaysKey)||'[]')}catch{};list.push({id:'map-'+Date.now(),name,type,typeLabel:type,color:$('drawColor')?.value||'#c6a45a',points:vertices,closed:closed,updatedAt:new Date().toISOString()});localStorage.setItem(overlaysKey,JSON.stringify(list));drawing=false;vertices=[];if(tempLine)geometryLayer.removeLayer(tempLine);tempLine=null;map.getContainer().style.cursor='';renderGeometry();updateDrawState();notice.textContent='Geometria salva e renderizada no mapa.';notice.style.display='block';setTimeout(()=>notice.style.display='none',2400)}
 function cancelDrawing(){drawing=false;vertices=[];if(tempLine)geometryLayer.removeLayer(tempLine);tempLine=null;map.getContainer().style.cursor='';updateDrawState()}
-panel.addEventListener('click',e=>{const v=e.target.closest('[data-view]');if(v){if(v.dataset.view==='flat'){switchBase('Earth')}else if(v.dataset.view==='biomes'){switchBase('Biomas')}else{return}panel.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b===v));notice.textContent='Camada '+(v.dataset.view==='flat'?'Earth':'Biomas')+' selecionada.';notice.style.display='block';setTimeout(()=>notice.style.display='none',1800);return}const go=e.target.closest('[data-go]');if(go){let list=[];try{list=JSON.parse(localStorage.getItem(markersKey)||'[]')}catch{};const m=list.find(x=>x.id===go.dataset.go);if(m)map.setView(toLatLng(m.x,m.z),Math.min(2,Math.max(0,map.getZoom())));return}if(e.target.id==='startDraw')startDrawing();if(e.target.id==='finishDraw')finishDrawing();if(e.target.id==='cancelDraw')cancelDrawing()});
+panel.addEventListener('click',e=>{const v=e.target.closest('[data-view]');if(v){if(v.dataset.view==='flat'){switchBase('Earth')}else if(v.dataset.view==='biomes'){switchBase('Biomas')}else{return}panel.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b===v));notice.textContent='Camada '+(v.dataset.view==='flat'?'Earth':'Biomas')+' selecionada.';notice.style.display='block';setTimeout(()=>notice.style.display='none',1800);return}const go=e.target.closest('[data-go]');if(go){let list=[];try{list=JSON.parse(localStorage.getItem(markersKey)||'[]')}catch{};const m=list.find(x=>x.id===go.dataset.go);if(m)map.setView(toLatLng(m.x,m.z),Math.min(7,Math.max(5,map.getZoom())));return}if(e.target.id==='startDraw')startDrawing();if(e.target.id==='finishDraw')finishDrawing();if(e.target.id==='cancelDraw')cancelDrawing()});
 document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>{const key=b.dataset.open;openPanel(key)}));
 $('close').onclick=()=>{panel.classList.remove('open');document.querySelectorAll('[data-open]').forEach(b=>b.classList.remove('active'))};
 $('zoomIn').onclick=()=>map.zoomIn(1);$('zoomOut').onclick=()=>map.zoomOut(1);$('home').onclick=()=>map.setView(toLatLng(centerX,centerZ),baseZoom);
