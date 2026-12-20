@@ -37,6 +37,62 @@
 .toast{position:absolute;z-index:12;bottom:60px;left:50%;transform:translateX(-50%);background:#f8f5e9;border:1px solid var(--gold);border-radius:8px;padding:10px 14px;font-size:11px;opacity:0;transition:.2s;pointer-events:none}.toast.show{opacity:1}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 @media(max-width:700px){.mapstatus{right:55px;bottom:50px;font-size:8px;padding:7px 9px}.mapfoot{max-width:calc(100vw - 145px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.leftbar{width:58px;border-radius:0 18px 18px 0;padding-top:13px}.crest{width:35px;height:35px;font-size:18px}.vertical{font-size:14px}.search{left:68px;top:10px;width:calc(100vw - 148px);height:49px;padding:0 13px}.search input{font-size:11px}.search button{font-size:9px;padding:7px}.topbrand{right:8px;top:67px;height:36px;padding:0 10px;font-size:9px;letter-spacing:.12em}.topbrand .mini{font-size:15px}.topbrand button{font-size:8px;padding-left:8px}.rightbar{right:8px;gap:5px}.rbtn{width:39px;height:39px;font-size:18px}.sidepanel{right:55px;width:min(290px,calc(100vw - 70px));max-height:72vh}.mapfoot{left:68px;bottom:9px;font-size:8px}.leftbar.expanded{width:240px}}
+
+/* Refinamento visual — Satélite de Mané Imperial */
+:root{--cream:#f5f1e7;--ink:#17291e;--green:#234d34;--gold:#b99b5c;--line:#d9d0bc;--muted:#788174;--shadow:0 16px 42px #08170f35}
+body{background:#0d1d14}
+#map{background:radial-gradient(ellipse at center,#274633 0%,#12251a 75%);backface-visibility:hidden}
+.leftbar{width:72px;background:linear-gradient(180deg,#fbf8ef 0%,#eee8d9 100%);border-right:1px solid #d2c8b3;box-shadow:8px 0 32px #06140d35}
+.crest{width:46px;height:46px;border:1px solid #bba574;background:linear-gradient(145deg,#fffdf7,#e8dfca);box-shadow:inset 0 0 0 4px #f5f0e4,0 3px 10px #1b33201c;color:#244d35;font-size:23px}
+.vertical{font-weight:600;letter-spacing:.42em;text-shadow:0 1px #fff}
+.leftbar.expanded{width:286px;box-shadow:12px 0 42px #06140d42}
+.leftbar.expanded .vertical{font-size:15px;letter-spacing:.22em}
+.navitem{border-radius:11px;padding:13px 14px;font-size:12px;transition:background .16s,border-color .16s,transform .16s}
+.navitem:hover{transform:translateX(2px)}
+.navitem.active{background:linear-gradient(90deg,#dfe7d9,#f0ecdf);border-color:#c9d3c2;color:#1f4a30;font-weight:700}
+.search{left:90px;top:18px;height:58px;width:min(570px,calc(100vw - 410px));border:1px solid #e2dac9;background:#fffdf7f2;backdrop-filter:blur(14px);box-shadow:0 10px 30px #07170f2b;padding:0 20px}
+.search span{font-size:25px;color:#46644d}
+.search input{font-size:14px}
+.search input::placeholder{color:#8b9185}
+.search button{padding:10px 18px;letter-spacing:.13em;border-radius:24px;background:linear-gradient(135deg,#315f40,#1e432d);box-shadow:0 3px 8px #193b2833}
+.topbrand{top:18px;right:18px;height:52px;border:1px solid #e2dac9;background:#fffdf5f2;backdrop-filter:blur(14px);box-shadow:0 10px 28px #07170f28;letter-spacing:.19em}
+.topbrand .mini{width:29px;height:29px;border-radius:50%;display:grid;place-items:center;background:#e8eddf;border:1px solid #cbd5c2}
+.topbrand button{font-family:system-ui,sans-serif;font-weight:700;color:#61715f;letter-spacing:.12em}
+.rightbar{right:18px;gap:7px;padding:8px;background:#f8f5ebd9;border:1px solid #ded5c2;border-radius:18px;box-shadow:0 12px 30px #07170f35;backdrop-filter:blur(16px)}
+.rbtn{width:48px;height:48px;border:1px solid transparent;border-radius:12px!important;background:transparent;box-shadow:none;font-size:21px;transition:background .16s,border-color .16s,transform .16s}
+.rbtn:hover{transform:translateY(-1px);background:#e9eddf;border-color:#cbd5c2}
+.rbtn.active{background:#dce7d9;border-color:#b9cbb7;color:#204b31}
+.sidepanel{right:91px;width:340px;padding:20px;background:#faf7eeF2;border:1px solid #d8ceb8;border-radius:18px;box-shadow:var(--shadow);backdrop-filter:blur(18px);max-height:min(80vh,720px)}
+.panelhead{padding-bottom:15px;margin-bottom:15px;border-bottom:1px solid #e0d8c8}
+.panelhead h2{font-size:20px;letter-spacing:.01em}
+.panelhead button{width:32px;height:32px;border-radius:50%;background:#eee9dc;line-height:1}
+.panelbody{font-size:12px;line-height:1.75}
+.panelbody .eyebrow{letter-spacing:.2em;color:#927943}
+.panelbody .stat{padding:13px;border-radius:12px;background:linear-gradient(145deg,#fffef9,#f0ecdf);border-color:#ded6c4}
+.panelbody .stat strong{font-size:18px}
+.panelbody .note{padding:13px 14px;background:#e9eddf;border-left:3px solid #b79a5d;border-radius:0 10px 10px 0}
+.panelbody .option{padding:13px 14px;border-radius:11px;transition:background .15s,border-color .15s}
+.panelbody .option:hover{background:#edf0e6;border-color:#bdcbb8}
+.panelbody .action{border-radius:10px;background:linear-gradient(135deg,#315f40,#1e432d);padding:13px;letter-spacing:.1em;box-shadow:0 5px 12px #193b2828}
+.legendgroup{padding-top:4px}
+.legendgroup h3{font-size:11px;letter-spacing:.16em}
+.legenditem{padding:5px 0}
+.mapfoot,.mapstatus{backdrop-filter:blur(12px);background:#fbf8eef0;border:1px solid #ded5c2;box-shadow:0 7px 22px #07170f26}
+.mapfoot{padding:10px 16px;letter-spacing:.09em}
+.mapstatus{padding:10px 15px}
+.toast{border-radius:24px;box-shadow:0 8px 24px #07170f35}
+button:focus-visible,input:focus-visible{outline:2px solid #b99b5c;outline-offset:3px}
+@media(max-width:700px){
+ .leftbar{width:56px}.crest{width:36px;height:36px;font-size:18px}
+ .search{left:66px;top:10px;width:calc(100vw - 142px);height:48px;padding:0 12px}
+ .search button{padding:7px 10px;letter-spacing:.06em}
+ .topbrand{top:65px;right:8px;height:34px}
+ .rightbar{right:7px;padding:5px;gap:4px;border-radius:14px}
+ .rbtn{width:38px;height:38px;border-radius:9px!important}
+ .sidepanel{right:57px;width:min(310px,calc(100vw - 72px));padding:16px;border-radius:15px}
+ .leftbar.expanded{width:244px}
+}
+
 </style></head><body><div id="app">
 <iframe id="map" title="Mapa mundial do RulerCraft" src="https://map.rulercraft.com/?worldname=RulerEarth&mapname=flat" loading="eager" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 <aside class="leftbar" id="leftbar">
