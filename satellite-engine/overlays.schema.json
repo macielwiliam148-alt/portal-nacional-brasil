@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Satélite de Mané Imperial — geometria cartográfica",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["id", "name", "type", "color", "points", "closed"],
+    "properties": {
+      "id": {"type": "string"},
+      "name": {"type": "string", "maxLength": 70},
+      "type": {
+        "enum": ["border", "area", "road", "rail", "trade", "region", "water"]
+      },
+      "color": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"},
+      "points": {
+        "type": "array",
+        "minItems": 2,
+        "items": {
+          "type": "object",
+          "required": ["x", "z"],
+          "properties": {
+            "x": {"type": "number"},
+            "z": {"type": "number"}
+          },
+          "additionalProperties": false
+        }
+      },
+      "closed": {"type": "boolean"},
+      "updatedAt": {"type": "string", "format": "date-time"}
+    },
+    "allOf": [
+      {
+        "if": {"properties": {"type": {"const": "area"}}},
+        "then": {
+          "properties": {
+            "points": {"minItems": 3},
+            "closed": {"const": true}
+          }
+        }
+      }
+    ],
+    "additionalProperties": false
+  }
+}
