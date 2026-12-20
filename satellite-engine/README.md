@@ -64,3 +64,15 @@ O padrão de armazenamento em arquivos do Dynmap costuma usar `tiles/<world>/<pr
 - [ ] Conectar dados territoriais a uma fonte verificável.
 - [ ] Testar desempenho em tablet e desktop.
 - [ ] Implementar a projeção 3D separadamente, sem misturá-la à transformação plana.
+
+
+## Consulta experimental de jogadores (20/12/2026)
+
+O painel **Jogadores do servidor** foi adicionado ao protótipo. Ao ser acionado, ele tenta consultar o endpoint padrão de atualização do Dynmap para `RulerEarth` e, se a resposta estiver acessível e trouxer uma lista `players` com coordenadas `x/z`, desenha marcadores temporários no mapa e permite centralizar a visualização em cada jogador.
+
+A consulta é manual: não há polling automático nem requisições contínuas. A chamada não envia credenciais (`credentials: omit`). O recurso é experimental porque ainda não foi possível confirmar a resposta do endpoint pelas ferramentas externas e a política CORS do servidor pode impedir a consulta a partir do domínio do portal. Se o acesso falhar, o protótipo informa o erro e mantém as camadas locais funcionando.
+
+- [x] Adicionar painel e ação manual de consulta de jogadores.
+- [ ] Confirmar resposta JSON real e formato de coordenadas no navegador.
+- [ ] Validar CORS ou definir uma integração pública permitida.
+- [ ] Implementar atualização incremental usando o timestamp retornado pelo servidor, após validar o formato real.
