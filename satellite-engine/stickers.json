@@ -1,0 +1,204 @@
+{
+  "version": 1,
+  "name": "Biblioteca de figurinhas — Satélite de Mané Imperial",
+  "format": "map-sticker-catalog",
+  "rules": {
+    "coordinates": [
+      "x",
+      "z"
+    ],
+    "customImageFormats": [
+      "image/png",
+      "image/webp"
+    ],
+    "customImageMaxBytes": 2097152,
+    "clusterAtLowZoom": true,
+    "showLabelAtHighZoom": true,
+    "neverInventLiveServerData": true
+  },
+  "categories": [
+    {
+      "id": "settlements",
+      "label": "Cidades e povoações",
+      "items": [
+        {
+          "id": "capital",
+          "label": "Capital",
+          "symbol": "crown",
+          "color": "#C69A3A"
+        },
+        {
+          "id": "city",
+          "label": "Cidade",
+          "symbol": "city",
+          "color": "#496B50"
+        },
+        {
+          "id": "town",
+          "label": "Vila",
+          "symbol": "house",
+          "color": "#718B69"
+        },
+        {
+          "id": "village",
+          "label": "Aldeia",
+          "symbol": "trees",
+          "color": "#8A9B70"
+        }
+      ]
+    },
+    {
+      "id": "military",
+      "label": "Fortificações",
+      "items": [
+        {
+          "id": "castle",
+          "label": "Castelo",
+          "symbol": "castle",
+          "color": "#80664B"
+        },
+        {
+          "id": "fort",
+          "label": "Forte",
+          "symbol": "fort",
+          "color": "#80664B"
+        },
+        {
+          "id": "outpost",
+          "label": "Posto avançado",
+          "symbol": "flag",
+          "color": "#A65C45"
+        }
+      ]
+    },
+    {
+      "id": "transport",
+      "label": "Transportes",
+      "items": [
+        {
+          "id": "port",
+          "label": "Porto",
+          "symbol": "anchor",
+          "color": "#477C91"
+        },
+        {
+          "id": "airport",
+          "label": "Aeroporto",
+          "symbol": "plane",
+          "color": "#477C91"
+        },
+        {
+          "id": "station",
+          "label": "Estação",
+          "symbol": "train-front",
+          "color": "#477C91"
+        },
+        {
+          "id": "bridge",
+          "label": "Ponte",
+          "symbol": "bridge",
+          "color": "#8B7559"
+        }
+      ]
+    },
+    {
+      "id": "services",
+      "label": "Serviços e instituições",
+      "items": [
+        {
+          "id": "government",
+          "label": "Governo",
+          "symbol": "landmark",
+          "color": "#A88439"
+        },
+        {
+          "id": "market",
+          "label": "Comércio",
+          "symbol": "store",
+          "color": "#A66B45"
+        },
+        {
+          "id": "inn",
+          "label": "Hospedagem",
+          "symbol": "bed",
+          "color": "#9A7B65"
+        },
+        {
+          "id": "school",
+          "label": "Educação",
+          "symbol": "graduation-cap",
+          "color": "#557A9A"
+        },
+        {
+          "id": "culture",
+          "label": "Cultura",
+          "symbol": "theater",
+          "color": "#8A668F"
+        }
+      ]
+    },
+    {
+      "id": "landmarks",
+      "label": "Pontos de interesse",
+      "items": [
+        {
+          "id": "monument",
+          "label": "Monumento",
+          "symbol": "monument",
+          "color": "#9A824F"
+        },
+        {
+          "id": "resource",
+          "label": "Recurso",
+          "symbol": "gem",
+          "color": "#5D8B82"
+        },
+        {
+          "id": "nature",
+          "label": "Natureza",
+          "symbol": "tree-pine",
+          "color": "#64845C"
+        },
+        {
+          "id": "event",
+          "label": "Evento",
+          "symbol": "calendar-days",
+          "color": "#A65C72"
+        }
+      ]
+    },
+    {
+      "id": "players",
+      "label": "Jogadores",
+      "items": [
+        {
+          "id": "player",
+          "label": "Jogador online",
+          "symbol": "minecraft-head",
+          "color": "#4E7894",
+          "dataSource": "dynmap-player-update"
+        }
+      ]
+    }
+  ],
+  "customSticker": {
+    "fields": [
+      "title",
+      "category",
+      "description",
+      "x",
+      "z",
+      "image"
+    ],
+    "actions": [
+      "create",
+      "edit",
+      "move",
+      "hide",
+      "show",
+      "delete"
+    ],
+    "imageStorage": "backend-or-object-storage",
+    "note": "A imagem enviada deve ser validada no servidor; não guardar arquivos enviados apenas no estado do navegador."
+  }
+}
