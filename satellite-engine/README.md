@@ -32,7 +32,7 @@ O arquivo `satellite-v2.html` usa Leaflet com `L.CRS.Simple`. A conversão corre
 - `lat = 2 * Z - 1`
 - Inversa: `X = lng / 2`, `Z = (lat + 1) / 2`
 
-O mapa Earth usa zoom Leaflet de -5 a +2: cinco níveis de afastamento abaixo do zoom-base 0 e dois níveis de aproximação acima dele. Biomes usa -4 a 0. Em zoom negativo, o nome do tile recebe o prefixo `z_` repetido conforme o nível de afastamento. As coordenadas de tile do Leaflet já incorporam a escala do zoom; por isso, não devem ser multiplicadas novamente por `2^zoomOutLevel`. O índice de diretório agrupa tiles em blocos de 32×32, com Y invertido para o padrão de armazenamento do Dynmap.
+O mapa Earth usa zoom Leaflet de -5 a +2: cinco níveis de afastamento abaixo do zoom-base 0 e dois níveis de aproximação acima dele. Biomes usa -4 a 0. Em zoom negativo, o nome do tile recebe o prefixo `z_` repetido conforme o nível de afastamento. As coordenadas de tile do Leaflet já incorporam a escala do zoom; por isso, não devem ser multiplicadas novamente por `2^zoomOutLevel`. Com a latitude derivada da matriz, o eixo Y projetado do Leaflet já aponta no mesmo sentido do Y dos tiles; o índice de diretório agrupa tiles em blocos de 32×32 sem inverter novamente esse eixo.
 
 ## Diagnóstico no navegador
 
