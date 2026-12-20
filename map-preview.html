@@ -1,88 +1,86 @@
 <!doctype html>
 <html lang="pt-BR"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#08160f"><title>Atlas Nacional | BRASIL</title>
+<meta name="theme-color" content="#f4f0e4"><title>Atlas Nacional | BRASIL</title>
 <style>
-:root{--bg:#08160f;--panel:#10271b;--panel2:#173725;--line:#34513c;--gold:#c9aa63;--text:#f1f4ed;--muted:#a8b8aa;--green:#315f3e}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:Inter,system-ui,Arial,sans-serif}button,input{font:inherit}button{cursor:pointer;color:inherit}
-#app{height:100dvh;width:100vw;position:relative;background:#0b1710}
-#map{position:absolute;inset:0;width:100%;height:100%;border:0;background:#111}
-.topbar{position:absolute;z-index:5;left:16px;right:16px;top:14px;height:58px;display:flex;align-items:center;gap:14px;pointer-events:none}
-.brand,.searchbox,.top-actions{pointer-events:auto}.brand{height:52px;display:flex;align-items:center;gap:10px;padding:0 15px;background:#0b1d13ed;border:1px solid #476348;border-radius:12px;box-shadow:0 8px 28px #0007;min-width:220px}
-.crest{height:34px;width:34px;border:1px solid var(--gold);border-radius:9px;display:grid;place-items:center;color:var(--gold);font-size:18px}
-.brand strong{display:block;font-size:12px;letter-spacing:.12em}.brand small{display:block;font-size:9px;color:var(--muted);letter-spacing:.15em;margin-top:3px}
-.searchbox{height:46px;max-width:540px;flex:1;display:flex;align-items:center;gap:8px;padding:0 13px;background:#0b1d13ed;border:1px solid #476348;border-radius:11px;box-shadow:0 8px 28px #0007}
-.searchbox input{min-width:0;flex:1;background:none;border:0;outline:0;color:white;font-size:12px}.searchbox button,.top-actions button{border:1px solid #4a674d;background:#23442c;border-radius:8px;padding:8px 11px;font-size:11px}
-.top-actions{margin-left:auto;display:flex;gap:7px}.top-actions button{height:42px;background:#0b1d13ed}
-.rail{position:absolute;z-index:6;left:16px;top:88px;bottom:18px;width:58px;border:1px solid #476348;border-radius:13px;background:#0b1d13ed;box-shadow:0 8px 28px #0007;display:flex;flex-direction:column;align-items:center;padding:8px 5px;gap:7px}
-.tool{width:44px;height:44px;border:1px solid transparent;background:transparent;border-radius:10px;color:#c3d0c4;font-size:18px;display:grid;place-items:center;position:relative}
-.tool:hover,.tool.active{background:#e8eee6;color:#173321;border-color:#d6c18b}.tool[data-tip]:after{content:attr(data-tip);position:absolute;left:52px;white-space:nowrap;padding:7px 9px;background:#0b1b11;border:1px solid var(--line);border-radius:7px;color:#f1f4ed;font-size:10px;opacity:0;pointer-events:none;transition:.15s}.tool:hover:after{opacity:1}
-.rail-sep{height:1px;width:30px;background:#36513d;margin:3px 0}.rail-spacer{flex:1}
-.drawer{position:absolute;z-index:7;left:86px;top:88px;bottom:18px;width:330px;max-width:calc(100vw - 105px);background:#0c2016f5;border:1px solid #476348;border-radius:13px;box-shadow:0 12px 38px #0009;display:flex;flex-direction:column;overflow:hidden;backdrop-filter:blur(14px);transform:translateX(-12px);opacity:0;pointer-events:none;transition:.18s}
-.drawer.open{transform:translateX(0);opacity:1;pointer-events:auto}.drawer-head{padding:17px 17px 13px;border-bottom:1px solid #314b38;display:flex;align-items:flex-start;justify-content:space-between}.eyebrow{font-size:9px;color:var(--gold);letter-spacing:.18em;text-transform:uppercase}.drawer h2{font-size:17px;margin:5px 0 0}.close{border:1px solid var(--line);background:#142b1d;border-radius:8px;width:30px;height:30px}.drawer-body{padding:15px 16px;overflow:auto;flex:1}.muted{color:var(--muted);font-size:11px;line-height:1.55;margin:0 0 14px}
-.field{display:grid;gap:6px;margin:11px 0}.field label{font-size:10px;color:#c8d4c9}.field input{width:100%;padding:11px 12px;border-radius:8px;border:1px solid #3d5a43;background:#07150d;color:white;outline:0;font-size:12px}.field input:focus{border-color:var(--gold)}
-.action{border:1px solid #6a8155;background:linear-gradient(135deg,#315d3a,#1c4029);border-radius:8px;padding:10px 12px;font-size:11px;font-weight:700}.action.ghost{background:#10251a;border-color:#3a5540;color:#d4dfd4}.action.wide{width:100%}.row{display:flex;gap:8px}.row>*{flex:1}
-.section-label{font-size:9px;color:var(--gold);letter-spacing:.15em;text-transform:uppercase;margin:19px 0 8px}
-.choice{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;padding:12px;margin:7px 0;border:1px solid #314b38;border-radius:9px;background:#10251a;font-size:12px}.choice small{display:block;color:var(--muted);font-size:10px;margin-top:4px}.choice.selected{border-color:var(--gold);background:#1a3825}
-.data-card{border:1px solid #314b38;border-radius:10px;background:#10251a;padding:12px;margin:9px 0}.data-card h3{font-size:11px;margin:0 0 9px}.data-line{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid #263f2d;font-size:10px}.data-line span{color:var(--muted)}.data-line b{text-align:right;font-weight:600}
-.notice{padding:10px 11px;border-left:2px solid var(--gold);background:#182f20;color:#c6d3c7;font-size:10px;line-height:1.55;margin:13px 0}
-.float-tools{position:absolute;z-index:4;right:17px;top:90px;display:flex;flex-direction:column;gap:7px}.float-tools button{width:42px;height:42px;background:#0b1d13ed;border:1px solid #476348;border-radius:10px;font-size:17px;box-shadow:0 5px 18px #0006}.float-tools button:hover{background:#e8eee6;color:#173321}
-.map-status{position:absolute;z-index:4;bottom:16px;left:88px;display:flex;gap:8px;align-items:center;padding:9px 12px;border-radius:9px;background:#0b1d13e8;border:1px solid #476348;color:#c6d3c7;font-size:10px;pointer-events:none}.dot{width:7px;height:7px;border-radius:50%;background:#78c58c;box-shadow:0 0 8px #78c58c}
-.coords{position:absolute;z-index:4;right:17px;bottom:16px;padding:9px 12px;border:1px solid #476348;border-radius:9px;background:#0b1d13e8;color:#e1e8df;font-size:10px}
-.toast{position:absolute;z-index:10;left:50%;bottom:65px;transform:translateX(-50%);padding:10px 14px;border:1px solid var(--gold);border-radius:9px;background:#10251a;color:#f4efdf;font-size:11px;opacity:0;pointer-events:none;transition:.2s}.toast.show{opacity:1}
-@media(max-width:700px){.topbar{left:9px;right:9px;top:8px;height:auto;flex-wrap:wrap;gap:7px}.brand{min-width:0;height:43px;padding:0 9px}.crest{height:29px;width:29px}.brand strong{font-size:10px}.brand small{font-size:7px}.searchbox{order:3;flex-basis:100%;max-width:none;height:39px}.top-actions{gap:4px}.top-actions button{height:39px;padding:7px;font-size:9px}.rail{left:9px;top:105px;bottom:10px;width:48px;padding:6px 3px;gap:5px}.tool{width:38px;height:39px;font-size:16px}.tool[data-tip]:after{display:none}.drawer{left:64px;top:105px;bottom:10px;width:calc(100vw - 75px);max-width:none}.float-tools{right:9px;top:154px}.float-tools button{width:36px;height:36px}.map-status{left:64px;bottom:10px;font-size:9px;padding:7px}.coords{right:9px;bottom:10px;font-size:9px;padding:7px}.top-actions button.portal{display:none}}
-\n/* Refinamento visual do Atlas BRASIL */\n.drawer{width:370px;background:linear-gradient(155deg,rgba(8,29,17,.98),rgba(13,39,23,.97));border-color:rgba(201,170,104,.35)}\n.drawer-head{background:linear-gradient(90deg,rgba(31,67,39,.55),transparent)}\n.data-card{background:linear-gradient(145deg,rgba(20,48,29,.92),rgba(10,29,17,.92));border-color:#3a5a3d}\n.section-label{font-weight:800}\n.float-tools button{border-color:#71815a;background:rgba(8,27,16,.96)}\n.brand{border-color:rgba(201,170,104,.55)}\n@media(max-width:700px){.drawer{width:calc(100vw - 75px)}}\n</style></head><body>
-<div id="app">
-<iframe id="map" title="Mapa mundial original RulerCraft" src="https://map.rulercraft.com/?worldname=RulerEarth&mapname=flat"></iframe>
-<div class="topbar">
- <div class="brand"><div class="crest">✦</div><div><strong>ATLAS BRASIL</strong><small>PORTAL NACIONAL • MUNDO RULERCRAFT</small></div></div>
- <form class="searchbox" id="searchForm"><span>⌕</span><input id="globalSearch" placeholder="Buscar jogador ou ir para coordenadas X, Z…" autocomplete="off"><button>Pesquisar</button></form>
- <div class="top-actions"><button id="share">↗ Compartilhar</button><button id="portal" class="portal" onclick="location.href='/'">← Portal</button></div>
-</div>
-<nav class="rail" aria-label="Ferramentas do Atlas">
- <button class="tool active" data-panel="overview" data-tip="Visão geral">⌂</button>
- <button class="tool" data-panel="search" data-tip="Pesquisa">⌕</button>
- <button class="tool" data-panel="layers" data-tip="Camadas">▤</button>
- <button class="tool" data-panel="players" data-tip="Jogadores">♙</button>
- <button class="tool" data-panel="territories" data-tip="Territórios">▦</button>
- <button class="tool" data-panel="coordinates" data-tip="Coordenadas">⌖</button>
- <div class="rail-spacer"></div><div class="rail-sep"></div>
- <button class="tool" data-panel="about" data-tip="Sobre o mapa">ⓘ</button>
-</nav>
-<aside class="drawer open" id="drawer">
- <div class="drawer-head"><div><div class="eyebrow">Atlas geopolítico</div><h2 id="drawerTitle">Visão geral</h2></div><button class="close" id="closeDrawer">×</button></div>
- <div class="drawer-body" id="drawerBody">
-  <p class="muted">Explore o mundo completo do RulerCraft por meio do mapa original. Use as ferramentas para localizar jogadores, navegar por coordenadas e consultar as camadas disponíveis.</p>
-  <div class="data-card"><h3>MAPA EM EXIBIÇÃO</h3><div class="data-line"><span>Mundo</span><b>RulerEarth</b></div><div class="data-line"><span>Visualização</span><b id="overviewType">Earth</b></div><div class="data-line"><span>Origem</span><b>RulerCraft oficial</b></div></div>
-  <div class="section-label">Acesso rápido</div>
-  <div class="row"><button class="action" data-open="layers">Camadas</button><button class="action ghost" data-open="coordinates">Coordenadas</button></div>
-  <div class="notice">O mapa é fornecido pelo servidor original. As informações de cidades, nações e fronteiras só serão apresentadas quando estiverem publicadas como dados ou marcadores acessíveis.</div>
+:root{--cream:#f4f0e4;--ink:#17251b;--green:#28563a;--gold:#b69a5d;--line:#d8d1bf;--muted:#6f776d}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:Inter,system-ui,Arial,sans-serif;background:#10251a;color:var(--ink)}button,input{font:inherit}button{cursor:pointer}
+#app{position:relative;width:100vw;height:100dvh;overflow:hidden;background:#10251a}
+#map{position:absolute;inset:0;width:100%;height:100%;border:0;background:#14251a}
+.leftbar{position:absolute;z-index:8;left:0;top:0;bottom:0;width:76px;background:var(--cream);border-radius:0 24px 24px 0;box-shadow:5px 0 24px #0002;display:flex;align-items:center;flex-direction:column;padding:20px 0 14px;transition:width .22s}
+.crest{width:42px;height:42px;border:1px solid #c8c0ae;border-radius:50%;display:grid;place-items:center;color:var(--green);font-size:22px;margin-bottom:22px}
+.vertical{writing-mode:vertical-rl;transform:rotate(180deg);font-family:Georgia,serif;letter-spacing:.35em;font-size:18px;color:#28362c;margin:auto 0;text-transform:uppercase}
+.collapse{border:0;background:transparent;color:#526354;font-size:25px;width:100%;height:44px}
+.leftbar.expanded{width:270px;align-items:stretch;padding:18px 16px}
+.leftbar.expanded .vertical{writing-mode:horizontal-tb;transform:none;text-align:center;letter-spacing:.25em;font-size:17px;margin:10px 0 18px}
+.leftbar.expanded .crest{margin:0 auto 8px}
+.leftnav{display:none;flex:1}.leftbar.expanded .leftnav{display:block}
+.navitem{width:100%;border:1px solid transparent;background:transparent;text-align:left;padding:12px;border-radius:9px;color:#304537;font-size:12px;margin:3px 0}
+.navitem:hover,.navitem.active{background:#e5e0d2;border-color:#d1c8b4}
+.collapse{margin-top:auto}
+.search{position:absolute;z-index:7;left:92px;top:16px;width:min(530px,calc(100vw - 390px));height:64px;border-radius:40px;background:#fbfaf5;box-shadow:0 5px 22px #0002;display:flex;align-items:center;gap:12px;padding:0 22px;border:1px solid #ded8c9}
+.search span{font-size:22px;color:#657267}.search input{border:0;outline:0;background:transparent;min-width:0;flex:1;font-size:15px;color:#243329}.search button{border:0;background:var(--green);color:white;border-radius:24px;padding:9px 15px;font-size:10px;font-weight:700}
+.topbrand{position:absolute;z-index:7;right:16px;top:16px;height:48px;display:flex;align-items:center;gap:15px;padding:0 20px;border-radius:28px;background:#f7f5ed;box-shadow:0 4px 18px #0002;color:#26372c;font-family:Georgia,serif;letter-spacing:.23em;font-size:12px}
+.topbrand .mini{color:var(--green);font-size:19px;letter-spacing:0}.topbrand button{border:0;border-left:1px solid #d6d0c1;background:transparent;padding:6px 0 6px 15px;font-size:10px;letter-spacing:.18em;color:#334437}
+.rightbar{position:absolute;z-index:8;right:16px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:9px}
+.rbtn{width:54px;height:54px;background:#f8f6ee;border:1px solid #d8d2c3;box-shadow:0 3px 12px #0002;color:#1e3428;display:grid;place-items:center;font-size:22px}
+.rbtn:hover,.rbtn.active{background:#dfe8dc;border-color:#789278}
+.rbtn:first-child{border-radius:12px 12px 0 0}.rbtn:last-child{border-radius:0 0 12px 12px}
+.sidepanel{position:absolute;z-index:9;right:82px;top:50%;transform:translate(12px,-50%);width:310px;max-height:min(78vh,650px);overflow:auto;background:#f7f4ea;border:1px solid #d4ccb9;border-radius:14px;box-shadow:0 12px 35px #0004;padding:18px;opacity:0;pointer-events:none;transition:.18s}
+.sidepanel.open{opacity:1;pointer-events:auto;transform:translate(0,-50%)}
+.panelhead{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:12px}.panelhead h2{font:18px Georgia,serif;margin:0;color:#23392a}.panelhead button{border:0;background:transparent;font-size:22px;color:#45564a}
+.panelbody{font-size:12px;color:#38493c;line-height:1.6}.panelbody p{color:#687568}.panelbody label{display:block;margin:10px 0 5px;font-size:10px;text-transform:uppercase;letter-spacing:.12em}.panelbody input{width:100%;padding:11px;border:1px solid #d3cbb8;border-radius:8px;background:#fffdf7;color:#26382b}.panelbody .action{width:100%;padding:11px;border:0;border-radius:8px;background:#28563a;color:white;font-size:11px;font-weight:700;margin-top:9px}.panelbody .option{display:flex;justify-content:space-between;padding:11px;border:1px solid #d8d1bf;border-radius:8px;margin:7px 0;background:#fffdf7;color:#304336;text-align:left;width:100%}
+.mapfoot{position:absolute;z-index:6;bottom:15px;left:92px;padding:8px 12px;border-radius:20px;background:#f6f3e9e8;color:#425344;font-size:10px;box-shadow:0 3px 14px #0002}
+.toast{position:absolute;z-index:12;bottom:60px;left:50%;transform:translateX(-50%);background:#f8f5e9;border:1px solid var(--gold);border-radius:8px;padding:10px 14px;font-size:11px;opacity:0;transition:.2s;pointer-events:none}.toast.show{opacity:1}
+@media(max-width:700px){.leftbar{width:58px;border-radius:0 18px 18px 0;padding-top:13px}.crest{width:35px;height:35px;font-size:18px}.vertical{font-size:14px}.search{left:68px;top:10px;width:calc(100vw - 148px);height:49px;padding:0 13px}.search input{font-size:11px}.search button{font-size:9px;padding:7px}.topbrand{right:8px;top:67px;height:36px;padding:0 10px;font-size:9px;letter-spacing:.12em}.topbrand .mini{font-size:15px}.topbrand button{font-size:8px;padding-left:8px}.rightbar{right:8px;gap:5px}.rbtn{width:39px;height:39px;font-size:18px}.sidepanel{right:55px;width:min(290px,calc(100vw - 70px));max-height:72vh}.mapfoot{left:68px;bottom:9px;font-size:8px}.leftbar.expanded{width:240px}}
+</style></head><body><div id="app">
+<iframe id="map" title="Mapa mundial do RulerCraft" src="https://map.rulercraft.com/?worldname=RulerEarth&mapname=flat" allowfullscreen></iframe>
+<aside class="leftbar" id="leftbar">
+ <div class="crest">♜</div><div class="vertical" id="verticalBrand">BRASIL</div>
+ <div class="leftnav">
+  <button class="navitem active" data-panel="overview">⌂ &nbsp; Visão geral</button>
+  <button class="navitem" data-panel="nations">♧ &nbsp; Nações e cidades</button>
+  <button class="navitem" data-panel="places">⌖ &nbsp; Lugares e coordenadas</button>
+  <button class="navitem" data-panel="events">⚑ &nbsp; Eventos e locais</button>
+  <button class="navitem" data-panel="about">ⓘ &nbsp; Sobre o Atlas</button>
  </div>
+ <button class="collapse" id="collapse">›</button>
 </aside>
-<div class="float-tools"><button id="zoomIn" title="Aproximar">＋</button><button id="zoomOut" title="Afastar">−</button><button id="resetView" title="Visão inicial">⌂</button><button id="fullscreen" title="Tela cheia">⛶</button></div>
-<div class="map-status"><span class="dot"></span><span>MAPA OFICIAL • RULERCRAFT</span></div><div class="coords" id="coordsLabel">Mundo: RulerEarth</div><div class="toast" id="toast"></div>
+<form class="search" id="searchForm"><span>⌕</span><input id="query" placeholder="Pesquisar cidades, nações, lugares, estradas, eventos"><button>BUSCAR</button></form>
+<div class="topbrand"><span class="mini">♜</span> BRASIL <span style="color:#b69a5d">MAPS</span><button id="signIn">ENTRAR</button></div>
+<nav class="rightbar" aria-label="Ferramentas do mapa">
+ <button class="rbtn" data-panel="layers" title="Camadas">▱</button>
+ <button class="rbtn" data-panel="players" title="Jogadores">♧</button>
+ <button class="rbtn" data-panel="nations" title="Territórios">⚑</button>
+ <button class="rbtn" data-panel="military" title="Outros marcadores">⚔</button>
+ <button class="rbtn" data-panel="about" title="Informações">ⓘ</button>
+ <button class="rbtn" id="zoomIn" title="Aproximar">＋</button><button class="rbtn" id="zoomOut" title="Afastar">−</button><button class="rbtn" id="worldView" title="Visão global">◎</button>
+</nav>
+<section class="sidepanel" id="panel"><div class="panelhead"><h2 id="panelTitle">Visão geral</h2><button id="panelClose">×</button></div><div class="panelbody" id="panelBody"></div></section>
+<div class="mapfoot">● CARTOGRAFIA ORIGINAL · RULERCRAFT · RULEREARTH</div><div class="toast" id="toast"></div>
 </div>
 <script>
-(()=>{const $=id=>document.getElementById(id),map=$('map'),drawer=$('drawer');let view={worldname:'RulerEarth',mapname:'flat',zoom:0},panel='overview';
-const maps={flat:'Earth',Biomes:'Biomas',surface:'3D'};
-function load(extra={}){view={...view,...extra};map.src='https://map.rulercraft.com/?'+new URLSearchParams(view).toString();$('overviewType').textContent=maps[view.mapname]||view.mapname;$('coordsLabel').textContent=view.x!==undefined?'X: '+view.x+' • Z: '+(view.z||0):'Mundo: RulerEarth';}
-function toast(s){$('toast').textContent=s;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2200)}
+(()=>{const $=id=>document.getElementById(id),frame=$('map'),panel=$('panel');let zoom=0,mapname='flat';
 const content={
-overview:['Visão geral',`<p class="muted">Explore o mundo completo do RulerCraft por meio do mapa original. Use as ferramentas para localizar jogadores, navegar por coordenadas e consultar as camadas disponíveis.</p><div class="data-card"><h3>MAPA EM EXIBIÇÃO</h3><div class="data-line"><span>Mundo</span><b>RulerEarth</b></div><div class="data-line"><span>Visualização</span><b id="overviewType">Earth</b></div><div class="data-line"><span>Origem</span><b>RulerCraft oficial</b></div></div><div class="section-label">Acesso rápido</div><div class="row"><button class="action" data-open="layers">Camadas</button><button class="action ghost" data-open="coordinates">Coordenadas</button></div><div class="notice">Dados de cidades, nações e fronteiras só serão apresentados quando estiverem publicados pelo servidor.</div>`],
-search:['Pesquisa no atlas',`<p class="muted">Localize um jogador pelo nome exato ou navegue diretamente para uma posição do mundo.</p><div class="field"><label>Nome do jogador</label><input id="playerQuery" placeholder="Nome exato no Minecraft"></div><button class="action wide" id="findPlayer">Localizar jogador</button><div class="section-label">Ir para coordenadas</div><div class="row"><div class="field"><label>X</label><input id="searchX" inputmode="numeric" placeholder="X"></div><div class="field"><label>Z</label><input id="searchZ" inputmode="numeric" placeholder="Z"></div></div><button class="action wide" id="searchCoords">Centralizar mapa</button><div class="notice">O acompanhamento de jogador depende de o jogador estar visível publicamente no mapa.</div>`],
-layers:['Camadas e mapas',`<p class="muted">Escolha uma das visualizações publicadas na configuração do mapa RulerCraft. Camadas de marcadores adicionais são controladas pelo seletor nativo do Dynmap, dentro do mapa.</p><div class="section-label">Tipo de mapa</div><button class="choice selected" data-map="flat"><span>🌍 Earth<small>Mapa mundial principal</small></span><b>✓</b></button><button class="choice" data-map="Biomes"><span>🌿 Biomas<small>Visualização dos biomas</small></span><b></b></button><button class="choice" data-map="surface"><span>🏔 3D<small>Perspectiva tridimensional</small></span><b></b></button><div class="notice">As camadas de cidades, nações e fronteiras só podem ser ativadas se o servidor as disponibilizar.</div>`],
-players:['Jogadores',`<p class="muted">Pesquise um nome de jogador para acompanhar sua posição no mapa, quando estiver online e visível.</p><div class="field"><label>Jogador</label><input id="playerQuery" placeholder="Nome exato"></div><button class="action wide" id="findPlayer">Acompanhar jogador</button><div class="notice">Não exibimos uma lista inventada. Os marcadores e a visibilidade são controlados pelo servidor.</div>`],
-territories:['Nações e cidades',`<p class="muted">Diretório geográfico do mundo RulerEarth. Esta área foi estruturada para receber fichas oficiais de cidades, nações e territórios quando os dados públicos forem confirmados.</p><div class="data-card"><h3>FICHA TERRITORIAL</h3><div class="data-line"><span>Identificação</span><b>Aguardando cadastro público</b></div><div class="data-line"><span>Fronteiras / área</span><b>Fonte não confirmada</b></div><div class="data-line"><span>Coordenadas centrais</span><b>Não disponíveis</b></div><div class="data-line"><span>Governo / liderança</span><b>Não disponível</b></div><div class="data-line"><span>Residentes / população</span><b>Não disponível</b></div><div class="data-line"><span>Economia / banco</span><b>Não disponível</b></div><div class="data-line"><span>Fundação / cultura</span><b>Não disponível</b></div></div><div class="section-label">Detalhes da localidade</div><div class="data-card"><p class="muted" style="margin:0">Cada ficha poderá reunir nome, bandeira, tipo de assentamento, nação associada, governante, residentes, coordenadas, área reivindicada, ponto de nascimento e histórico — somente quando houver dados reais publicados pelo servidor.</p></div><div class="notice">A configuração pública confirma o mundo, os mapas e os marcadores de jogadores. Ela ainda não comprova uma camada de nações, cidades ou fronteiras. O painel não exibirá cadastros fictícios.</div>`],\ncoordinates:['Coordenadas',`<p class="muted">Centralize o mapa em qualquer posição conhecida do mundo RulerEarth.</p><div class="row"><div class="field"><label>X</label><input id="coordX" inputmode="numeric" placeholder="X"></div><div class="field"><label>Z</label><input id="coordZ" inputmode="numeric" placeholder="Z"></div></div><div class="field"><label>Nível de zoom (0–5)</label><input id="coordZoom" type="number" min="0" max="5" value="3"></div><button class="action wide" id="applyCoordinates">Ir para posição</button><div class="notice">As coordenadas são enviadas como parâmetros de visualização ao mapa Dynmap.</div>`],
-about:['Informações do mapa',`<p class="muted">Atlas Nacional BRASIL conectado à cartografia pública do RulerCraft.</p><div class="data-card"><h3>FONTE CARTOGRÁFICA</h3><div class="data-line"><span>Mundo</span><b>RulerEarth</b></div><div class="data-line"><span>Sistema</span><b>Dynmap 3.7</b></div><div class="data-line"><span>Mapas publicados</span><b>Earth, Biomas, 3D</b></div><div class="data-line"><span>Atualização configurada</span><b>3 segundos</b></div></div><a href="https://map.rulercraft.com/" target="_blank" rel="noopener" style="color:var(--gold);font-size:11px">Abrir mapa original ↗</a>`]};
-function openPanel(key){panel=key;const [title,html]=content[key];$('drawerTitle').textContent=title;$('drawerBody').innerHTML=html;drawer.classList.add('open');document.querySelectorAll('.tool').forEach(b=>b.classList.toggle('active',b.dataset.panel===key));}
-function coords(x,z,zoom=3){if(!Number.isFinite(x)||!Number.isFinite(z)){toast('Informe coordenadas X e Z válidas.');return;}load({x,z,y:64,zoom:Math.max(0,Math.min(5,zoom))});toast('Mapa centralizado em X '+x+', Z '+z);}
-function player(id){const name=$(id)?.value.trim();if(!name){toast('Digite o nome exato do jogador.');return;}load({playername:name});toast('Pesquisa enviada ao mapa: '+name);}
-document.querySelectorAll('.tool').forEach(b=>b.addEventListener('click',()=>openPanel(b.dataset.panel)));
-$('closeDrawer').onclick=()=>drawer.classList.remove('open');
-$('drawerBody').addEventListener('click',e=>{const open=e.target.closest('[data-open]');if(open)openPanel(open.dataset.open);const choice=e.target.closest('[data-map]');if(choice){document.querySelectorAll('[data-map]').forEach(x=>{x.classList.toggle('selected',x===choice);x.querySelector('b').textContent=x===choice?'✓':''});load({mapname:choice.dataset.map});toast('Visualização: '+(maps[choice.dataset.map]||choice.dataset.map));}if(e.target.id==='findPlayer')player('playerQuery');if(e.target.id==='searchCoords')coords(Number($('searchX').value),Number($('searchZ').value));if(e.target.id==='applyCoordinates')coords(Number($('coordX').value),Number($('coordZ').value),Number($('coordZoom').value));});
-$('searchForm').onsubmit=e=>{e.preventDefault();const q=$('globalSearch').value.trim();if(!q)return;const pair=q.match(/^(-?\d+(?:\.\d+)?)\s*[,; ]\s*(-?\d+(?:\.\d+)?)$/);if(pair)coords(Number(pair[1]),Number(pair[2]));else{openPanel('search');$('playerQuery').value=q;player('playerQuery');}};
-$('zoomIn').onclick=()=>{view.zoom=Math.min(5,(Number(view.zoom)||0)+1);load({zoom:view.zoom})};$('zoomOut').onclick=()=>{view.zoom=Math.max(0,(Number(view.zoom)||0)-1);load({zoom:view.zoom})};$('resetView').onclick=()=>{view={worldname:'RulerEarth',mapname:'flat',zoom:0};load(view);toast('Visão inicial restaurada.')};
-$('fullscreen').onclick=()=>{if(!document.fullscreenElement)$('app').requestFullscreen?.();else document.exitFullscreen?.()};
-$('share').onclick=async()=>{const u=new URL(location.href);u.search=new URLSearchParams(view).toString();try{await navigator.clipboard.writeText(u.toString());toast('Link da visualização copiado.')}catch{prompt('Copie o link da visualização:',u.toString())}};
-const incoming=new URLSearchParams(location.search);const params={};['worldname','mapname','zoom','x','y','z','playername'].forEach(k=>{if(incoming.has(k))params[k]=incoming.get(k)});if(Object.keys(params).length)load(params);
-})();</script></body></html>
+overview:['Atlas Mundial', '<p>Explore o mundo do RulerCraft com a identidade cartográfica da Nação BRASIL. Selecione marcadores diretamente no mapa para abrir os detalhes publicados pelo servidor.</p><p><b>Mundo:</b> RulerEarth<br><b>Mapa:</b> Earth<br><b>Fonte:</b> Dynmap público</p>'],
+layers:['Camadas do mapa','<p>Escolha uma representação cartográfica disponível no servidor.</p><button class="option" data-map="flat">🌍 Earth <b>✓</b></button><button class="option" data-map="Biomes">🌿 Biomas</button><button class="option" data-map="surface">🏔 3D</button><p>Para marcadores adicionais, use também o seletor nativo de camadas do próprio mapa, quando disponível.</p>'],
+players:['Jogadores','<p>Localize jogadores que estejam online e visíveis no mapa público.</p><label>Nome exato do jogador</label><input id="playerName" placeholder="Nome no Minecraft"><button class="action" id="followPlayer">LOCALIZAR JOGADOR</button><p>Não exibimos uma lista inventada: a visibilidade depende do servidor.</p>'],
+nations:['Nações e cidades','<p>Esta é a área de consulta de territórios. Os limites, nomes e fichas serão exibidos quando o RulerCraft publicar esses dados como marcadores ou camadas acessíveis.</p><p><b>Fronteiras:</b> não confirmadas na configuração pública.<br><b>Cadastro de cidades:</b> fonte ainda não identificada.<br><b>Dados econômicos:</b> não confirmados.</p>'],
+places:['Lugares e coordenadas','<p>Centralize o mapa em coordenadas do mundo.</p><label>Coordenada X</label><input id="xCoord" type="number" placeholder="X"><label>Coordenada Z</label><input id="zCoord" type="number" placeholder="Z"><button class="action" id="goCoords">IR PARA COORDENADAS</button>'],
+events:['Eventos e locais','<p>Área preparada para pontos de interesse e eventos publicados pela comunidade. Nenhum evento fictício será exibido.</p>'],
+military:['Marcadores especiais','<p>Esta ferramenta poderá reunir instalações e outros pontos de interesse se o servidor disponibilizar marcadores públicos.</p>'],
+about:['Sobre o Atlas BRASIL','<p>Interface da Nação BRASIL sobre o mapa mundial original do RulerCraft.</p><p><b>World:</b> RulerEarth<br><b>Engine:</b> Dynmap 3.7<br><b>Mapas:</b> Earth, Biomas e 3D<br><b>Atualização configurada:</b> 3 segundos</p><a href="https://map.rulercraft.com/" target="_blank" rel="noopener">Abrir mapa oficial ↗</a>']
+};
+function show(k){const v=content[k]||content.overview;$('panelTitle').textContent=v[0];$('panelBody').innerHTML=v[1];panel.classList.add('open');document.querySelectorAll('[data-panel]').forEach(b=>b.classList.toggle('active',b.dataset.panel===k))}
+function toast(t){$('toast').textContent=t;$('toast').classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').classList.remove('show'),2200)}
+function load(extra={}){const p=new URLSearchParams({worldname:'RulerEarth',mapname,...extra});frame.src='https://map.rulercraft.com/?'+p.toString()}
+document.querySelectorAll('[data-panel]').forEach(b=>b.onclick=()=>show(b.dataset.panel));
+$('panelClose').onclick=()=>panel.classList.remove('open');
+$('collapse').onclick=()=>{const expanded=$('leftbar').classList.toggle('expanded');$('collapse').textContent=expanded?'‹':'›'};
+$('searchForm').onsubmit=e=>{e.preventDefault();const q=$('query').value.trim();if(!q)return;const m=q.match(/^(-?\d+(?:\.\d+)?)\s*[,; ]\s*(-?\d+(?:\.\d+)?)$/);if(m){load({x:m[1],z:m[2],y:64,zoom:3});show('places')}else{show('players');setTimeout(()=>{const i=$('playerName');if(i)i.value=q},0)}};
+$('panelBody').addEventListener('click',e=>{const b=e.target.closest('[data-map]');if(b){mapname=b.dataset.map;load({mapname});toast('Mapa alterado: '+mapname)}if(e.target.id==='followPlayer'){const n=$('playerName').value.trim();if(n)load({playername:n});else toast('Digite o nome do jogador')}if(e.target.id==='goCoords'){const x=$('xCoord').value,z=$('zCoord').value;if(x!==''&&z!=='')load({x,z,y:64,zoom:3});else toast('Informe X e Z')}});
+$('zoomIn').onclick=()=>{zoom=Math.min(5,zoom+1);load({zoom})};$('zoomOut').onclick=()=>{zoom=Math.max(0,zoom-1);load({zoom})};$('worldView').onclick=()=>{zoom=0;mapname='flat';load({zoom:0,mapname:'flat'});toast('Visão global')};
+$('signIn').onclick=()=>toast('Acesso de conta será configurado em uma etapa própria.');
+const params=new URLSearchParams(location.search);if(params.has('x')&&params.has('z'))load({x:params.get('x'),z:params.get('z'),zoom:params.get('zoom')||3});show('overview');
+})();
+</script></body></html>
