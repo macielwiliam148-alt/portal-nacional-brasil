@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102b20">
+<title>Atlas Mundial | Portal Nacional BRASIL</title>
+<style>
+:root{color-scheme:dark;--bg:#07140f;--panel:#10271d;--panel2:#173629;--line:#2b4d3b;--text:#edf5ef;--muted:#a8bdaf;--gold:#c7a65a;--green:#397653}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--text)}
+body{min-height:100vh}.shell{min-height:100vh;display:grid;grid-template-columns:270px minmax(0,1fr);grid-template-rows:68px minmax(0,1fr)}
+header{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;padding:0 22px;background:#0d2118;border-bottom:1px solid var(--line);gap:16px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.08em}.crest{width:36px;height:36px;border:1px solid var(--gold);border-radius:10px;display:grid;place-items:center;color:var(--gold);font-size:19px}
+.kicker{font-size:10px;color:var(--gold);letter-spacing:.18em;text-transform:uppercase}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.12em;font-weight:500;margin-top:3px}
+header a,.side a{color:inherit;text-decoration:none}.back{border:1px solid var(--line);border-radius:8px;padding:9px 12px;color:var(--muted);font-size:12px}
+aside{background:linear-gradient(180deg,#10291e,#0b1d15);border-right:1px solid var(--line);padding:22px 16px;display:flex;flex-direction:column;gap:18px}
+.side-title{font-size:10px;letter-spacing:.16em;color:var(--gold);text-transform:uppercase;padding:0 10px}
+.side a{padding:11px 12px;border-radius:8px;color:var(--muted);font-size:13px;display:flex;gap:10px;align-items:center}
+.side a.active{background:#e7eee8;color:#12251a;font-weight:750}
+.info{margin-top:auto;border:1px solid var(--line);background:#0c1d15;border-radius:12px;padding:14px}
+.info h2{font-size:12px;margin:0 0 12px}.stat{display:flex;justify-content:space-between;gap:8px;font-size:11px;padding:7px 0;border-top:1px solid #203b2c}.stat span:first-child{color:var(--muted)}.stat strong{font-weight:650;text-align:right}
+main{min-width:0;min-height:0;padding:18px;display:flex;flex-direction:column;gap:12px}
+.heading{display:flex;justify-content:space-between;align-items:end;gap:12px}.heading h1{font-size:clamp(20px,3vw,28px);margin:4px 0}.heading p{font-size:12px;color:var(--muted);margin:0}
+.live{font-size:11px;color:#b9d8c3;white-space:nowrap}.live:before{content:"";display:inline-block;width:7px;height:7px;background:#69c58a;border-radius:50%;margin-right:7px}
+.map-frame{position:relative;flex:1;min-height:520px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#101b17}
+iframe{display:block;width:100%;height:100%;min-height:520px;border:0;background:#111}
+.note{font-size:11px;color:var(--muted);line-height:1.5}.note a{color:#d9c17d}
+@media(max-width:760px){.shell{grid-template-columns:1fr;grid-template-rows:62px auto minmax(0,1fr)}header{padding:0 14px}aside{padding:10px;display:block;border-right:0;border-bottom:1px solid var(--line)}.side-title,.info{display:none}.side{display:flex;overflow-x:auto;gap:6px}.side a{white-space:nowrap;padding:9px 11px}main{padding:12px}.map-frame,iframe{min-height:64vh}.heading{align-items:start;flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header>
+  <div class="brand"><div class="crest">✦</div><div><div class="kicker">Portal Nacional BRASIL</div>ATLAS MUNDIAL<small>VISUALIZAÇÃO DO TERRITÓRIO RULERCRAFT</small></div></div>
+  <a class="back" href="/">← Voltar ao portal</a>
+</header>
+<aside>
+  <div class="side-title">Navegação institucional</div>
+  <nav class="side">
+    <a href="/#inicio">⌂ Início</a><a href="/#nacao">▤ A Nação</a><a href="/#governo">♜ Governo</a><a href="/#cidade">⌖ Cidades</a><a class="active" href="./map-preview.html">◎ Atlas mundial</a>
+  </nav>
+  <section class="info"><h2>Dados públicos do mapa</h2>
+    <div class="stat"><span>Mundo</span><strong>RulerEarth</strong></div>
+    <div class="stat"><span>Mapa principal</span><strong>Earth</strong></div>
+    <div class="stat"><span>Camadas adicionais</span><strong>Biomes · 3D</strong></div>
+    <div class="stat"><span>Marcadores</span><strong>Jogadores</strong></div>
+    <div class="stat"><span>Atualização</span><strong>3 segundos*</strong></div>
+  </section>
+</aside>
+<main>
+  <div class="heading"><div><div class="kicker">Mapa original do servidor</div><h1>Atlas Mundial RulerCraft</h1><p>O mapa é carregado diretamente da plataforma pública do RulerCraft.</p></div><div class="live">Fonte externa ao vivo</div></div>
+  <div class="map-frame"><iframe src="https://map.rulercraft.com/" title="Mapa mundial original do RulerCraft" loading="eager" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+  <div class="note">* Intervalo informado pela configuração pública do mapa; a atualização efetiva depende do servidor. Se o mapa não aparecer incorporado, use <a href="https://map.rulercraft.com/" target="_blank" rel="noopener noreferrer">abrir o mapa original em uma nova aba</a>. O portal não altera nem copia os dados do servidor.</div>
+</main>
+</div>
+</body>
+</html>
