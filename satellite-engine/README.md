@@ -89,3 +89,15 @@ Os registros são guardados em `localStorage` no dispositivo do visitante. Porta
 - [x] Desenhar os registros cadastrados no mapa.
 - [x] Centralizar o mapa pela lista e pela busca por nome.
 - [ ] Integrar uma fonte territorial pública e verificável para disponibilizar um catálogo compartilhado de cidades.
+
+
+## Backup e transferência dos dados locais (30/12/2026)
+
+O painel **Backup e transferência** foi adicionado ao protótipo. Ele exporta cidades, marcadores e geometrias locais para um arquivo JSON versionado (schemaVersion 1), e permite importar esse arquivo em outro navegador/aparelho. A importação valida a estrutura básica e pede confirmação antes de substituir os dados locais atuais.
+
+- [x] Exportar cidades, marcadores e geometrias em JSON.
+- [x] Importar backup JSON em outro dispositivo.
+- [x] Validar campos e limitar o tamanho do arquivo a 2 MB.
+- [x] Atualizar as camadas do mapa após a importação.
+- [ ] Criar armazenamento compartilhado no servidor para todos os visitantes.
+- [ ] Testar a exportação e importação em Android e desktop.
