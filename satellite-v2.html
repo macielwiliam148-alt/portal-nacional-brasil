@@ -48,7 +48,7 @@ let activeMap={world:'RulerEarth',prefix:'flat',name:'Earth',mapzoomout:5,mapzoo
 function tileName(c,dynmapZoom){
  // Dynmap armazena Y no sentido oposto ao eixo de pixels do Leaflet.
  // A estrutura oficial usa coordenadas de tile em grupos de 32 e prefixos z por nível.
- const tx=c.x, ty=-c.y, zoomOutLevel=Math.max(0,Math.floor(Number(dynmapZoom)||0));
+ const tx=c.x, ty=c.y, zoomOutLevel=Math.max(0,Math.floor(Number(dynmapZoom)||0));
  const gx=tx>>5, gy=ty>>5;
  const prefix=zoomOutLevel===0?'':'z'.repeat(zoomOutLevel)+'_';
  return baseUrl+activeMap.world+'/'+activeMap.prefix+'/'+gx+'_'+gy+'/'+prefix+tx+'_'+ty+'.jpg';
