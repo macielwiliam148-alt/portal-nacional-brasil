@@ -38,8 +38,8 @@ header{position:absolute;z-index:500;top:14px;left:88px;right:14px;display:flex;
 'use strict';
 const $=id=>document.getElementById(id), notice=$('notice'), panel=$('panel');
 const map=L.map('map',{crs:L.CRS.Simple,minZoom:-5,maxZoom:2,zoomControl:false,preferCanvas:true,zoomSnap:1,zoomDelta:1,inertia:true,worldCopyJump:false});
-let centerX=4000,centerZ=-7500;const baseZoom=1;
-// Transformação do Dynmap: Xmap=2*X e Ymap=-2*Z. O zoom inicial 1 prioriza o nível de tiles que o diagnóstico confirmou como disponível no servidor; níveis mais afastados continuam acessíveis pelos controles.
+let centerX=4000,centerZ=-7500;const baseZoom=-1;
+// Transformação do Dynmap: Xmap=2*X e Ymap=-2*Z. O zoom inicial -1 alinha o centro (X 4000, Z -7500) ao tile público confirmado zzz_31_-58.
 const toLatLng=(x,z)=>L.latLng(2*Number(z)-1,2*Number(x));
 const toWorld=ll=>({x:ll.lng/2,z:(ll.lat+1)/2});
 map.setView(toLatLng(centerX,centerZ),baseZoom);
