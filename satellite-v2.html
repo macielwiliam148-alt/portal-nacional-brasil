@@ -44,6 +44,7 @@ const toLatLng=(x,z)=>L.latLng(2*Number(z)-1,2*Number(x));
 const toWorld=ll=>({x:ll.lng/2,z:(ll.lat+1)/2});
 map.setView(toLatLng(centerX,centerZ),baseZoom);
 const baseUrl='https://map.rulercraft.com/tiles/';
+const apiBase='https://satelite-mane-api-preview.onrender.com';
 let activeMap={world:'RulerEarth',prefix:'flat',name:'Earth',mapzoomout:5,mapzoomin:2,minZoom:-5,maxZoom:2};
 function tileName(c,dynmapZoom){
  // Dynmap armazena Y no sentido oposto ao eixo de pixels do Leaflet.
@@ -76,7 +77,7 @@ const views={Earth:{prefix:'flat',label:'Mapa principal',mapzoomout:5,mapzoomin:
 async function loadDynmapConfiguration(){
  const status=$('connectionStatus');
  try{
-  const response=await fetch('https://map.rulercraft.com/up/configuration',{method:'GET',mode:'cors',cache:'no-store',credentials:'omit'});
+  const response=await fetch(apiBase+'/api/configuration',{method:'GET',mode:'cors',cache:'no-store',credentials:'omit'});
   if(!response.ok)throw new Error('HTTP '+response.status);
   const config=await response.json();
   const world=(config.worlds||[]).find(w=>w.name==='RulerEarth')||(config.worlds||[])[0];
@@ -123,7 +124,7 @@ async function loadLivePlayers(){
  if(!result||!list||playersRequest)return;
  playersRequest=true;result.textContent='Consultando atualização pública do Dynmap…';list.innerHTML='';livePlayerLayer.clearLayers();
  try{
-  const response=await fetch('https://map.rulercraft.com/up/world/RulerEarth/'+livePlayersTimestamp+'',{method:'GET',mode:'cors',cache:'no-store',credentials:'omit'});
+  const response=await fetch(apiBase+'/api/world?timestamp='+livePlayersTimestamp,{method:'GET',mode:'cors',cache:'no-store',credentials:'omit'});
   if(!response.ok)throw new Error('HTTP '+response.status);
   const data=await response.json();if(Number.isFinite(Number(data.timestamp)))livePlayersTimestamp=Number(data.timestamp);const players=Array.isArray(data.players)?data.players:[],usable=players.filter(p=>p&&Number.isFinite(Number(p.x))&&Number.isFinite(Number(p.z)));
   result.textContent='Conexão confirmada · '+players.length+' registro(s) · atualizado às '+new Date().toLocaleTimeString('pt-BR');
@@ -137,9 +138,9 @@ async function runFullDiagnostic(){
  const rows=[];const add=(label,ok,detail)=>rows.push({label,ok,detail});
  const root='https://map.rulercraft.com';
  let config=null;
- try{const r=await fetch(root+'/up/configuration',{method:'GET',mode:'cors',cache:'no-store',credentials:'omit'});if(!r.ok)throw new Error('HTTP '+r.status);config=await r.json();add('Configuração Dynmap',true,'HTTP '+r.status+' · mundo '+String(config.worlds?.[0]?.name||config.defaultworld||'detectado')+' · atualização '+String(config.updaterate||'?')+' ms');}
+ try{const r=await fetch(apiBase+'/api/configuration',{method:'GET',mode:'cors',cache:'no-store',credentials:'omit'});if(!r.ok)throw new Error('HTTP '+r.status);config=await r.json();add('Configuração Dynmap',true,'HTTP '+r.status+' · mundo '+String(config.worlds?.[0]?.name||config.defaultworld||'detectado')+' · atualização '+String(config.updaterate||'?')+' ms');}
  catch(e){add('Configuração Dynmap',false,String(e&&e.message||e)+' — pode ser CORS, rede ou resposta inválida.');}
- try{const r=await fetch(root+'/up/world/RulerEarth/0',{method:'GET',mode:'cors',cache:'no-store',credentials:'omit'});if(!r.ok)throw new Error('HTTP '+r.status);const data=await r.json();const count=Array.isArray(data.players)?data.players.length:0;add('Atualização de jogadores',true,'HTTP '+r.status+' · '+count+' registro(s) · timestamp '+String(data.timestamp??'não informado')+(Array.isArray(data.players)?'':' · campo players ausente'));}
+ try{const r=await fetch(apiBase+'/api/world?timestamp=0',{method:'GET',mode:'cors',cache:'no-store',credentials:'omit'});if(!r.ok)throw new Error('HTTP '+r.status);const data=await r.json();const count=Array.isArray(data.players)?data.players.length:0;add('Atualização de jogadores',true,'HTTP '+r.status+' · '+count+' registro(s) · timestamp '+String(data.timestamp??'não informado')+(Array.isArray(data.players)?'':' · campo players ausente'));}
  catch(e){add('Atualização de jogadores',false,String(e&&e.message||e)+' — a leitura pode estar bloqueada por CORS ou pelo servidor.');}
  try{const z=map.getZoom(),p=map.project(map.getCenter(),z),coords={x:Math.floor(p.x/128),y:Math.floor(p.y/128),z};const url=tileName(coords,map.getZoom());await new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=()=>reject(new Error('imagem não carregada'));img.src=url;});add('Tile do mapa',true,'Imagem carregada · '+safe(url.replace(baseUrl,'')));}
  catch(e){add('Tile do mapa',false,String(e&&e.message||e)+' — confira rota, coordenadas ou disponibilidade dos tiles.');}
