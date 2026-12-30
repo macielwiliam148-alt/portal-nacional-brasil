@@ -56,7 +56,7 @@ function tileName(c,dynmapZoom){
 }
 function makeBase(){
  const layer=L.tileLayer('',{tileSize:128,minZoom:activeMap.minZoom,maxZoom:activeMap.maxZoom,maxNativeZoom:activeMap.mapzoomout+activeMap.mapzoomin,zoomReverse:true,zoomOffset:0,keepBuffer:3,updateWhenIdle:true,updateWhenZooming:false,crossOrigin:true});
- layer.getTileUrl=function(coords){return tileName(coords,map.getZoom())};
+ layer.getTileUrl=function(coords){return tileName(coords,this._getZoomForUrl())};
  layer.on('tileload',()=>{notice.style.display='none'});
  layer.on('tileerror',()=>{notice.textContent='Não foi possível carregar este tile. O padrão agora segue a configuração real do Dynmap; precisamos confirmar se o servidor expõe os arquivos diretamente.';notice.style.display='block'});
  return layer;
