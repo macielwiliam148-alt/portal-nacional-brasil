@@ -66,6 +66,19 @@ O padrão de armazenamento em arquivos do Dynmap costuma usar `tiles/<world>/<pr
 - [ ] Implementar a projeção 3D separadamente, sem misturá-la à transformação plana.
 
 
+## Atualização automática experimental de jogadores (30/12/2026)
+
+O painel **Jogadores do servidor** agora executa uma consulta ao abrir e repete a tentativa a cada 30 segundos enquanto o painel permanecer aberto. Ao fechar o painel ou trocar de seção, o temporizador é interrompido; a página em segundo plano não dispara novas consultas. Requisições simultâneas são evitadas e a chamada continua sem credenciais e sem cache.
+
+A atualização automática é apenas uma melhoria de comportamento do cliente. **Ela não confirma que o endpoint esteja acessível**: o navegador ainda precisa conseguir consultar `/up/world/RulerEarth/0), superar a política CORS e receber os campos `players` com `x/z`. Se falhar, o painel informa o erro e tenta novamente na próxima janela de 30 segundos enquanto estiver aberto.
+
+- [x] Consultar jogadores automaticamente ao abrir o painel.
+- [x] Repetir a consulta em intervalo de 30 segundos enquanto o painel estiver aberto.
+- [x] Interromper as consultas ao fechar/trocar de painel ou quando a página estiver oculta.
+- [ ] Confirmar uma resposta real do servidor no navegador.
+- [ ] Validar o formato de nomes e coordenadas retornados.
+- [ ] Confirmar atualização de posições em mais de um ciclo.
+
 ## Consulta experimental de jogadores (20/12/2026)
 
 O painel **Jogadores do servidor** foi adicionado ao protótipo. Ao ser acionado, ele tenta consultar o endpoint padrão de atualização do Dynmap para `RulerEarth` e, se a resposta estiver acessível e trouxer uma lista `players` com coordenadas `x/z`, desenha marcadores temporários no mapa e permite centralizar a visualização em cada jogador.
