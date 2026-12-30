@@ -66,6 +66,29 @@ O padrão de armazenamento em arquivos do Dynmap costuma usar `tiles/<world>/<pr
 - [ ] Implementar a projeção 3D separadamente, sem misturá-la à transformação plana.
 
 
+## Inspeção da configuração pública do Dynmap (30/12/2026)
+
+Foi possível consultar publicamente `https://map.rulercraft.com/up/configuration`. A resposta confirma:
+
+- Mundo: `RulerEarth`; nome exibido: `RulerEarth`.
+- Mapa padrão: `flat` (título Earth); segundo mapa: `biomes` (Biomes); terceiro mapa: `surface` (3D).
+- Centro publicado: X=4000, Y=64, Z=-7500.
+- Intervalo de atualização anunciado pelo servidor: `updaterate=3000` ms.
+- Matriz Earth publicada: X de mapa = 2X de mundo; Y de mapa = -2Z + 1, compatível com a conversão utilizada no protótipo.
+- O componente público de jogadores está habilitado na configuração, com faces e saúde dos jogadores.
+
+O cliente de jogadores foi ajustado para seguir o protocolo incremental padrão do Dynmap: primeira consulta com timestamp zero e consultas seguintes usando o `timestamp` recebido na resposta. A frequência do painel foi ajustada para 3 segundos, em linha com o `updaterate` anunciado. Isso é uma implementação baseada na configuração pública e no protocolo documentado do Dynmap, **não é prova de que o endpoint de atualização aceite chamadas do nosso domínio**.
+
+### O que está confirmado e o que ainda depende do navegador
+
+- [x] A página pública do mapa responde.
+- [x] A configuração pública responde e confirma mundo, camadas, centro, matriz e intervalo de atualização.
+- [x] O código do Satélite consulta o endpoint incremental com timestamp e tenta atualizar a cada 3 segundos.
+- [ ] Validar no navegador se `/up/world/RulerEarth/{timestamp}` aceita acesso cross-origin (CORS).
+- [ ] Receber e conferir posições reais de jogadores.
+- [ ] Confirmar carregamento de tiles do terreno a partir do domínio público.
+- [ ] Verificar se os tiles mudam quando o mundo é atualizado.
+
 ## Atualização automática experimental de jogadores (30/12/2026)
 
 O painel **Jogadores do servidor** agora executa uma consulta ao abrir e repete a tentativa a cada 30 segundos enquanto o painel permanecer aberto. Ao fechar o painel ou trocar de seção, o temporizador é interrompido; a página em segundo plano não dispara novas consultas. Requisições simultâneas são evitadas e a chamada continua sem credenciais e sem cache.
