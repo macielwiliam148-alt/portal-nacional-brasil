@@ -101,3 +101,16 @@ O painel **Backup e transferência** foi adicionado ao protótipo. Ele exporta c
 - [x] Atualizar as camadas do mapa após a importação.
 - [ ] Criar armazenamento compartilhado no servidor para todos os visitantes.
 - [ ] Testar a exportação e importação em Android e desktop.
+
+
+## Camadas territoriais compartilhadas — contrato inicial (30/12/2026)
+
+Foi criado o documento [shared-territorial-data-api.md](./shared-territorial-data-api.md), que especifica o modelo canônico de cidades, marcadores e geometrias, rotas públicas e administrativas, controle de revisão, segurança, migração e testes de aceitação.
+
+**Esta é uma especificação, não uma implementação.** O protótipo continua usando `localStorage`; nenhum backend foi provisionado, nenhum endpoint compartilhado foi conectado e nenhuma fronteira/cidade foi publicada para todos os visitantes.
+
+- [x] Definir o contrato e o modelo de dados da API compartilhada.
+- [ ] Provisionar o backend e o banco de dados.
+- [ ] Implementar leitura pública e publicação autenticada.
+- [ ] Validar sincronização em mais de um dispositivo.
+- [ ] Confirmar os tiles reais do terreno e validar o alinhamento.
