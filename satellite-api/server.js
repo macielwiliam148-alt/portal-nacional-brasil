@@ -35,11 +35,18 @@ async function proxy(path) {
       redirect: "error"
     });
     if (!response.ok) throw new Error("Upstream HTTP " + response.status);
-    const type = response.headers.get("content-type") || "";
-    if (!type.includes("json")) throw new Error("Upstream did not return JSON");
+    const type = response.headers.get("content-type") || "(missing)";
     const text = await response.text();
     if (Buffer.byteLength(text, "utf8") > MAX_BODY_BYTES) throw new Error("Upstream response too large");
-    const data = JSON.parse(text);
+    let data;
+    try {
+      // Dynmap serves valid JSON as text/plain on this endpoint.
+      // Parse the body instead of trusting the Content-Type header.
+      data = JSON.parse(text);
+    } catch {
+      const preview = text.replace(/\\s+/g, " ").slice(0, 180);
+      throw new Error("Upstream response is not valid JSON (content-type=" + type + "; preview=" + preview + ")");
+    }
     CACHE.set(path, { time: now, data });
     return data;
   } finally {
