@@ -76,3 +76,16 @@ A consulta é manual: não há polling automático nem requisições contínuas.
 - [ ] Confirmar resposta JSON real e formato de coordenadas no navegador.
 - [ ] Validar CORS ou definir uma integração pública permitida.
 - [ ] Implementar atualização incremental usando o timestamp retornado pelo servidor, após validar o formato real.
+
+
+## Cadastro experimental de cidades (30/12/2026)
+
+O protótipo `satellite-v2.html` agora inclui um painel **Cidades e assentamentos**. É possível cadastrar nome, categoria, descrição opcional e coordenadas X/Z; os registros aparecem como símbolos no mapa, podem ser centralizados pela lista e removidos. A busca superior também aceita o nome exato de uma cidade cadastrada.
+
+Os registros são guardados em `localStorage` no dispositivo do visitante. Portanto, esta etapa é um editor local para validar a experiência e **não constitui ainda um cadastro público compartilhado**. Não foram inseridas cidades nem coordenadas fictícias.
+
+- [x] Criar painel de cidades e assentamentos.
+- [x] Cadastrar e remover cidades com coordenadas X/Z.
+- [x] Desenhar os registros cadastrados no mapa.
+- [x] Centralizar o mapa pela lista e pela busca por nome.
+- [ ] Integrar uma fonte territorial pública e verificável para disponibilizar um catálogo compartilhado de cidades.
