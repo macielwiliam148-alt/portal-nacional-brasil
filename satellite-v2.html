@@ -88,7 +88,7 @@ function tileName(c,dynmapZoom){
  return baseUrl+activeMap.world+'/'+activeMap.prefix+'/'+gx+'_'+gy+'/'+prefix+tx+'_'+ty+'.jpg';
 }
 function makeBase(){
- const layer=L.tileLayer('',{tileSize:128,minZoom:activeMap.minZoom,maxZoom:activeMap.maxZoom,maxNativeZoom:activeMap.mapzoomout+activeMap.mapzoomin,zoomReverse:true,zoomOffset:0,keepBuffer:3,updateWhenIdle:true,updateWhenZooming:false,crossOrigin:true});
+ const layer=L.tileLayer('',{tileSize:128,minZoom:activeMap.minZoom,maxZoom:activeMap.maxZoom,maxNativeZoom:activeMap.mapzoomout+activeMap.mapzoomin,zoomReverse:false,zoomOffset:0,keepBuffer:3,updateWhenIdle:true,updateWhenZooming:false,crossOrigin:true});
  layer.getTileUrl=function(coords){return tileName(coords,this._getZoomForUrl())};
  layer.on('tileload',()=>{notice.style.display='none'});
  layer.on('tileerror',()=>{notice.textContent='Não foi possível carregar este tile. A camada de terreno não respondeu. A interface continua ativa; estamos verificando a disponibilidade dos arquivos cartográficos.';notice.style.display='block'});
