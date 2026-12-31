@@ -21,6 +21,39 @@ header{position:absolute;z-index:500;top:14px;left:88px;right:14px;display:flex;
 .custom-div-icon{background:transparent;border:0}.map-sticker{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#fffdf2;border:2px solid #9a854f;box-shadow:0 2px 8px #0005;font-size:18px}
 .leaflet-interactive{cursor:pointer}
 @media(max-width:680px){header{left:64px;right:8px;top:8px;gap:6px}.brand{height:43px;padding:0 10px;font-size:9px;letter-spacing:.07em}.crest{width:25px;height:25px;font-size:14px}.search{height:43px;padding:0 10px}.search input{font-size:11px}.search button{padding:7px 9px;font-size:8px}.tools{right:7px;padding:4px;gap:3px}.tools button{width:37px;height:37px;font-size:17px}.panel{right:55px;width:min(320px,calc(100vw - 68px));max-height:72vh;padding:14px}.status{left:64px;bottom:8px;font-size:8px}.coords{right:55px;bottom:8px;font-size:8px}#notice{top:59px;font-size:9px}}
+
+/* Refinamento visual: identidade própria, verde imperial e dourado cartográfico */
+:root{--paper:#10251b;--paper2:#183426;--ink:#edf1e7;--green:#28583b;--gold:#c7a765;--line:#34513e;--muted:#a8b8a6}
+body{background:#0b1b13}
+#map{background:#142c20}.leaflet-container{background:#142c20}
+.brand,.search,.tools,.panel,.status,.coords{background:linear-gradient(145deg,rgba(22,47,33,.96),rgba(13,31,22,.94));border-color:#3d5a43;color:var(--ink);box-shadow:0 12px 36px #020a06a6;backdrop-filter:blur(18px)}
+.brand{border-radius:15px;border-left:3px solid var(--gold);letter-spacing:.13em;font-weight:700}
+.crest{background:linear-gradient(145deg,#294d35,#14291d);border-color:var(--gold);color:#e3c57f}
+.search{border-radius:13px}.search input{color:#f2f4eb}.search input::placeholder{color:#a3b29f}
+.search button,.action{background:linear-gradient(135deg,#bd9a58,#8c713d);color:#15251a;box-shadow:0 4px 12px #0003}
+.tools{border-radius:15px;padding:8px;border:1px solid #47634a}
+.tools button{color:#d9e3d4;border-radius:11px}.tools button:hover,.tools button.active{background:#294b35;border-color:#9b8958;color:#f2d99c}
+.panel{border-radius:18px;border-color:#536b4d}
+.panelhead{border-bottom-color:#405b43}.panelhead h2{color:#f1e7ca}
+.panelhead button{background:#294936;color:#f1e7ca}
+.eyebrow{color:#d2b477}.muted{color:#b0bfae}
+.field{color:#c1d0bd}
+.panel input,.panel select,.panel textarea{background:#10271b;border-color:#456047;color:#f0f3e9}
+.panel input::placeholder,.panel textarea::placeholder{color:#819581}
+.option{background:#142e20;border-color:#3d5b42;color:#e8eee3}
+.option.active{background:#294a34;border-color:#c5a461;color:#fff1cb}
+.listitem{border-bottom-color:#35503b;color:#e2eadd}
+.listitem small{color:#a4b59f}
+.listitem button{background:#203d2a;border-color:#536d4d;color:#f0dfb4}
+.status,.coords{color:#d1dfce}
+.status i{background:#c8ae68;box-shadow:0 0 10px #c8ae6888}
+#notice{background:#283d2b;border-color:#b99b5c;color:#f3e4bd}
+.map-sticker{background:#f5f0df;border-color:#c3a45e}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#f5f0df;color:#1c3023}
+.leaflet-control-attribution{background:#10251bcc!important;color:#c5d2c0!important}
+.leaflet-control-attribution a{color:#d8bd7e!important}
+@media(max-width:680px){.brand{letter-spacing:.045em;font-size:8px}.panel{background:linear-gradient(145deg,rgba(19,43,29,.98),rgba(10,25,17,.98))}.tools{background:#10251beF}}
+
 </style>
 </head>
 <body><div id="app">
@@ -30,7 +63,7 @@ header{position:absolute;z-index:500;top:14px;left:88px;right:14px;display:flex;
 <button data-open="layers" title="Camadas">▱</button><button data-open="players" title="Jogadores">♙</button><button data-open="cities" title="Cidades">🏙️</button><button data-open="markers" title="Marcadores">📍</button><button data-open="draw" title="Desenhar fronteiras e rotas">⌁</button><button data-open="legend" title="Legenda">ⓘ</button><button data-open="diag" title="Diagnóstico do mapa">⚙</button><button data-open="backup" title="Backup e transferência de dados">⇅</button><button id="zoomIn" title="Aproximar">＋</button><button id="zoomOut" title="Afastar">−</button><button id="home" title="Visão inicial">◎</button>
 </nav>
 <section class="panel" id="panel"><div class="panelhead"><h2 id="panelTitle">Camadas</h2><button id="close">×</button></div><div id="panelBody"></div></section>
-<div id="notice">Carregando mapa-base…</div><div class="status" id="connectionStatus"><i></i>CONECTANDO AO RULERCRAFT…</div><div class="coords" id="coords">X 4000 · Z -7500</div>
+<div id="notice">Carregando mapa-base…</div><div class="status" id="connectionStatus"><i></i>CONECTANDO AO MUNDO…</div><div class="coords" id="coords">X 4000 · Z -7500</div>
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script>
@@ -58,7 +91,7 @@ function makeBase(){
  const layer=L.tileLayer('',{tileSize:128,minZoom:activeMap.minZoom,maxZoom:activeMap.maxZoom,maxNativeZoom:activeMap.mapzoomout+activeMap.mapzoomin,zoomReverse:true,zoomOffset:0,keepBuffer:3,updateWhenIdle:true,updateWhenZooming:false,crossOrigin:true});
  layer.getTileUrl=function(coords){return tileName(coords,this._getZoomForUrl())};
  layer.on('tileload',()=>{notice.style.display='none'});
- layer.on('tileerror',()=>{notice.textContent='Não foi possível carregar este tile. O padrão agora segue a configuração real do Dynmap; precisamos confirmar se o servidor expõe os arquivos diretamente.';notice.style.display='block'});
+ layer.on('tileerror',()=>{notice.textContent='Não foi possível carregar este tile. A camada de terreno não respondeu. A interface continua ativa; estamos verificando a disponibilidade dos arquivos cartográficos.';notice.style.display='block'});
  return layer;
 }
 let base=makeBase();base.addTo(map);
@@ -87,11 +120,11 @@ async function loadDynmapConfiguration(){
   centerX=Number(world.center?.x??4000);centerZ=Number(world.center?.z??-7500);
   activeMap={world:world.name,prefix:selected.prefix||selected.name,name:selected.title||selected.name,mapzoomout:Number(selected.mapzoomout??5),mapzoomin:Number(selected.mapzoomin??0),minZoom:-5,maxZoom:2};
   map.setView(toLatLng(centerX,centerZ),baseZoom);
-  status.innerHTML='<i></i>RULERCRAFT CONECTADO · '+safe(world.title||world.name)+' · DYNMAP '+safe(config.dynmapversion||'');
+  status.innerHTML='<i></i>MUNDO CONECTADO · '+safe(world.title||world.name)+' · DYNMAP '+safe(config.dynmapversion||'');
   status.title='Configuração pública recebida em '+new Date().toLocaleTimeString('pt-BR');
   return config;
  }catch(error){
-  status.innerHTML='<i></i>RULERCRAFT SEM ACESSO À API · '+safe(error&&error.message||error);
+  status.innerHTML='<i></i>DADOS DO MUNDO INDISPONÍVEIS · '+safe(error&&error.message||error);
   status.title='A interface continua disponível, mas os dados ao vivo não foram confirmados.';
   return null;
  }
@@ -101,7 +134,7 @@ loadDynmapConfiguration();
 function switchBase(key){const v=views[key];if(!v)return;map.removeLayer(base);activeMap={world:'RulerEarth',prefix:v.prefix,name:key,mapzoomout:v.mapzoomout,mapzoomin:v.mapzoomin,minZoom:v.minZoom,maxZoom:v.maxZoom};map.setMinZoom(v.minZoom);map.setMaxZoom(v.maxZoom);map.setZoom(Math.max(v.minZoom,Math.min(v.maxZoom,map.getZoom())));base=makeBase();base.addTo(map);const status=$('connectionStatus');status.title='Camada selecionada: '+v.label+' · Atualização Dynmap: 3 segundos';}
 function openPanel(key){stopPlayerAutoRefresh();panel.classList.add('open');panel.addEventListener('change',e=>{if(e.target.id==='backupFile'){importLocalData(e.target.files&&e.target.files[0]);e.target.value=''}});
 document.querySelectorAll('[data-open]').forEach(b=>b.classList.toggle('active',b.dataset.open===key));const title=$('panelTitle'),body=$('panelBody');
-if(key==='layers'){title.textContent='Camadas cartográficas';body.innerHTML='<div class="eyebrow">Mundo: RulerEarth</div><p class="muted">Interface própria do Satélite. As camadas e os parâmetros vêm da configuração pública do Dynmap.</p><button class="option active" data-view="flat">🌍 <span>Mapa principal · flat (Earth)</span><b>PADRÃO</b></button><button class="option" data-view="biomes">🌿 <span>Camada alternativa · biomes</span></button><button class="option" data-view="surface">🧭 <span>Mapa 3D · surface</span></button><div class="muted">Atualização configurada: 3 segundos · Marcadores de jogadores: habilitados · Rostos e vida: habilitados · Centro: X 4000, Z -7500.</div>'}
+if(key==='layers'){title.textContent='Camadas cartográficas';body.innerHTML='<div class="eyebrow">Mundo: RulerEarth</div><p class="muted">Cartografia do Satélite de Mané Imperial. Camadas do mundo e parâmetros cartográficos sincronizados com a fonte pública.</p><button class="option active" data-view="flat">🌍 <span>Mapa principal · flat (Earth)</span><b>PADRÃO</b></button><button class="option" data-view="biomes">🌿 <span>Camada alternativa · biomes</span></button><button class="option" data-view="surface">🧭 <span>Mapa 3D · surface</span></button><div class="muted">Atualização configurada: 3 segundos · Marcadores de jogadores: habilitados · Rostos e vida: habilitados · Centro: X 4000, Z -7500.</div>'}
 if(key==='players'){title.textContent='Jogadores do servidor';body.innerHTML='<div class="eyebrow">Dados públicos do Dynmap</div><p class="muted">Consulta a atualização do mundo RulerEarth. Só exibiremos nomes e posições quando o servidor disponibilizar esses campos. Nenhum dado será inventado.</p><button class="action" id="loadPlayers">CONSULTAR JOGADORES</button><div id="playersResult" class="muted" style="margin-top:12px">Aguardando consulta.</div><div id="playersList"></div>';startPlayerAutoRefresh()}
 if(key==='cities'){title.textContent='Cidades e assentamentos';body.innerHTML='<div class="eyebrow">Cadastro cartográfico local</div><p class="muted">Cadastre cidades com coordenadas verificadas do mundo. Os registros ficam salvos neste dispositivo; nenhum local fictício será adicionado automaticamente.</p><label class="field">Nome da cidade</label><input id="cityName" maxlength="70" placeholder="Ex.: MANÉ Imperial"><div class="row"><div><label class="field">Coordenada X</label><input id="cityX" type="number" step="1" placeholder="4000"></div><div><label class="field">Coordenada Z</label><input id="cityZ" type="number" step="1" placeholder="-7500"></div></div><label class="field">Tipo</label><select id="cityCategory"><option value="Cidade">Cidade</option><option value="Capital">Capital</option><option value="Vila">Vila</option><option value="Povoado">Povoado</option><option value="Distrito">Distrito</option></select><label class="field">Descrição (opcional)</label><textarea id="cityDescription" maxlength="240" rows="2" placeholder="Informações sobre a cidade"></textarea><button class="action" id="saveCity">CADASTRAR CIDADE</button><div class="eyebrow" style="margin-top:18px">Cidades cadastradas</div><div id="citiesList"></div>';renderCityList()}
 if(key==='markers'){title.textContent='Marcadores do mapa';let list=[];try{list=JSON.parse(localStorage.getItem(markersKey)||'[]')}catch{};body.innerHTML='<div class="eyebrow">Marcadores deste dispositivo</div><p class="muted">Os marcadores já salvos no editor anterior agora aparecem sobre o mapa e acompanham zoom e movimentação.</p>'+(list.length?list.map(m=>'<div class="listitem"><span>'+(m.icon||'📍')+'</span><span class="grow"><strong>'+safe(m.name)+'</strong><small>X '+m.x+' · Z '+m.z+'</small></span><button data-go="'+safe(m.id)+'">IR</button></div>').join(''):'<p class="muted">Nenhum marcador cadastrado ainda. Use o editor da versão anterior para criar marcadores; eles serão lidos automaticamente neste mapa.</p>')}
@@ -152,7 +185,7 @@ function importLocalData(file){const status=$('backupStatus');if(!file)return;if
 panel.addEventListener('click',e=>{if(e.target.id==='exportData')exportLocalData();if(e.target.id==='importData')$('backupFile')?.click();if(e.target.id==='loadPlayers')loadLivePlayers();
 if(e.target.id==='saveCity'){const name=$('cityName')?.value.trim(),x=Number($('cityX')?.value),z=Number($('cityZ')?.value);if(!name||!Number.isFinite(x)||!Number.isFinite(z)||$('cityX').value.trim()===''||$('cityZ').value.trim()===''){notice.textContent='Informe nome e coordenadas X/Z válidas.';notice.style.display='block';return}const cities=readCities();cities.push({id:'city-'+Date.now(),name,x:Math.round(x),z:Math.round(z),category:$('cityCategory').value,description:$('cityDescription').value.trim()});localStorage.setItem(citiesKey,JSON.stringify(cities));renderCities();renderCityList();$('cityName').value='';$('cityX').value='';$('cityZ').value='';$('cityDescription').value='';notice.textContent='Cidade cadastrada e exibida no mapa.';notice.style.display='block';setTimeout(()=>notice.style.display='none',2200)}
 const cityGo=e.target.closest('[data-city-go]');if(cityGo){const c=readCities().find(v=>v.id===cityGo.dataset.cityGo);if(c)map.setView(toLatLng(c.x,c.z),Math.min(activeMap.maxZoom,Math.max(0,map.getZoom())));return}
-const cityDelete=e.target.closest('[data-city-delete]');if(cityDelete){const cities=readCities().filter(v=>v.id!==cityDelete.dataset.cityDelete);localStorage.setItem(citiesKey,JSON.stringify(cities));renderCities();renderCityList();return}if(e.target.id==='runFullDiag')runFullDiagnostic();if(e.target.id==='runTileTest')runTileDiagnostic();const v=e.target.closest('[data-view]');if(v){if(v.dataset.view==='flat'){switchBase('Earth')}else if(v.dataset.view==='biomes'){switchBase('Biomas')}else{return}panel.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b===v));notice.textContent='Camada '+(v.dataset.view==='flat'?'Earth':'Biomas')+' selecionada.';notice.style.display='block';setTimeout(()=>notice.style.display='none',1800);return}const go=e.target.closest('[data-go]');if(go){let list=[];try{list=JSON.parse(localStorage.getItem(markersKey)||'[]')}catch{};const m=list.find(x=>x.id===go.dataset.go);if(m)map.setView(toLatLng(m.x,m.z),Math.min(activeMap.maxZoom,Math.max(0,map.getZoom())));return}if(e.target.id==='startDraw')startDrawing();if(e.target.id==='finishDraw')finishDrawing();if(e.target.id==='cancelDraw')cancelDrawing()});
+const cityDelete=e.target.closest('[data-city-delete]');if(cityDelete){const cities=readCities().filter(v=>v.id!==cityDelete.dataset.cityDelete);localStorage.setItem(citiesKey,JSON.stringify(cities));renderCities();renderCityList();return}if(e.target.id==='runFullDiag')runFullDiagnostic();if(e.target.id==='runTileTest')runTileDiagnostic();const v=e.target.closest('[data-view]');if(v){if(v.dataset.view==='flat'){switchBase('Earth')}else if(v.dataset.view==='biomes'){switchBase('Biomas')}else if(v.dataset.view==='surface'){notice.textContent='A visualização Surface está preparada no painel, mas o renderizador 3D ainda precisa ser implementado. O mapa atual foi mantido.';notice.style.display='block';setTimeout(()=>notice.style.display='none',3200);return}panel.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b===v));notice.textContent='Camada '+(v.dataset.view==='flat'?'Earth':'Biomas')+' selecionada.';notice.style.display='block';setTimeout(()=>notice.style.display='none',1800);return}const go=e.target.closest('[data-go]');if(go){let list=[];try{list=JSON.parse(localStorage.getItem(markersKey)||'[]')}catch{};const m=list.find(x=>x.id===go.dataset.go);if(m)map.setView(toLatLng(m.x,m.z),Math.min(activeMap.maxZoom,Math.max(0,map.getZoom())));return}if(e.target.id==='startDraw')startDrawing();if(e.target.id==='finishDraw')finishDrawing();if(e.target.id==='cancelDraw')cancelDrawing()});
 document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>{const key=b.dataset.open;openPanel(key)}));
 $('close').onclick=()=>{stopPlayerAutoRefresh();panel.classList.remove('open');document.querySelectorAll('[data-open]').forEach(b=>b.classList.remove('active'))};
 $('zoomIn').onclick=()=>map.zoomIn(1);$('zoomOut').onclick=()=>map.zoomOut(1);$('home').onclick=()=>map.setView(toLatLng(centerX,centerZ),baseZoom);
