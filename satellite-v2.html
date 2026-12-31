@@ -7,8 +7,8 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <style>
 :root{--paper:#f5f1e7;--paper2:#eae4d5;--ink:#1c3023;--green:#244d34;--gold:#b89a5b;--line:#d5cbb6;--muted:#718071}
-*{box-sizing:border-box}html,body,#app{margin:0;width:100%;height:100%;overflow:hidden;font-family:Inter,system-ui,Arial,sans-serif;color:var(--ink)}body{background:#12251a}
-#map{position:absolute;inset:0;background:#203b2b;z-index:1}.leaflet-container{background:#1b3325;font:inherit}.leaflet-control-attribution{font-size:9px!important}
+*{box-sizing:border-box}html,body,#app{margin:0;width:100%;height:100%;overflow:hidden;font-family:Inter,system-ui,Arial,sans-serif;color:var(--ink)}body{background:#e9e4d8}
+#map{position:absolute;inset:0;background:#e8e4d9;z-index:1}.leaflet-container{background:#e8e4d9;font:inherit}.leaflet-control-attribution{font-size:9px!important}
 header{position:absolute;z-index:500;top:14px;left:88px;right:14px;display:flex;gap:10px;align-items:center;pointer-events:none}
 .brand,.search,.tools,.panel,.status{pointer-events:auto;background:#fbf8efed;border:1px solid var(--line);box-shadow:0 8px 28px #08170f30;backdrop-filter:blur(14px)}
 .brand{height:52px;padding:0 16px;border-radius:28px;display:flex;align-items:center;gap:10px;font:13px Georgia,serif;letter-spacing:.14em;white-space:nowrap}.crest{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--gold);background:#ece8d9;font-size:17px;color:var(--green)}
@@ -22,37 +22,7 @@ header{position:absolute;z-index:500;top:14px;left:88px;right:14px;display:flex;
 .leaflet-interactive{cursor:pointer}
 @media(max-width:680px){header{left:64px;right:8px;top:8px;gap:6px}.brand{height:43px;padding:0 10px;font-size:9px;letter-spacing:.07em}.crest{width:25px;height:25px;font-size:14px}.search{height:43px;padding:0 10px}.search input{font-size:11px}.search button{padding:7px 9px;font-size:8px}.tools{right:7px;padding:4px;gap:3px}.tools button{width:37px;height:37px;font-size:17px}.panel{right:55px;width:min(320px,calc(100vw - 68px));max-height:72vh;padding:14px}.status{left:64px;bottom:8px;font-size:8px}.coords{right:55px;bottom:8px;font-size:8px}#notice{top:59px;font-size:9px}}
 
-/* Refinamento visual: identidade própria, verde imperial e dourado cartográfico */
-:root{--paper:#10251b;--paper2:#183426;--ink:#edf1e7;--green:#28583b;--gold:#c7a765;--line:#34513e;--muted:#a8b8a6}
-body{background:#0b1b13}
-#map{background:#142c20}.leaflet-container{background:#142c20}
-.brand,.search,.tools,.panel,.status,.coords{background:linear-gradient(145deg,rgba(22,47,33,.96),rgba(13,31,22,.94));border-color:#3d5a43;color:var(--ink);box-shadow:0 12px 36px #020a06a6;backdrop-filter:blur(18px)}
-.brand{border-radius:15px;border-left:3px solid var(--gold);letter-spacing:.13em;font-weight:700}
-.crest{background:linear-gradient(145deg,#294d35,#14291d);border-color:var(--gold);color:#e3c57f}
-.search{border-radius:13px}.search input{color:#f2f4eb}.search input::placeholder{color:#a3b29f}
-.search button,.action{background:linear-gradient(135deg,#bd9a58,#8c713d);color:#15251a;box-shadow:0 4px 12px #0003}
-.tools{border-radius:15px;padding:8px;border:1px solid #47634a}
-.tools button{color:#d9e3d4;border-radius:11px}.tools button:hover,.tools button.active{background:#294b35;border-color:#9b8958;color:#f2d99c}
-.panel{border-radius:18px;border-color:#536b4d}
-.panelhead{border-bottom-color:#405b43}.panelhead h2{color:#f1e7ca}
-.panelhead button{background:#294936;color:#f1e7ca}
-.eyebrow{color:#d2b477}.muted{color:#b0bfae}
-.field{color:#c1d0bd}
-.panel input,.panel select,.panel textarea{background:#10271b;border-color:#456047;color:#f0f3e9}
-.panel input::placeholder,.panel textarea::placeholder{color:#819581}
-.option{background:#142e20;border-color:#3d5b42;color:#e8eee3}
-.option.active{background:#294a34;border-color:#c5a461;color:#fff1cb}
-.listitem{border-bottom-color:#35503b;color:#e2eadd}
-.listitem small{color:#a4b59f}
-.listitem button{background:#203d2a;border-color:#536d4d;color:#f0dfb4}
-.status,.coords{color:#d1dfce}
-.status i{background:#c8ae68;box-shadow:0 0 10px #c8ae6888}
-#notice{background:#283d2b;border-color:#b99b5c;color:#f3e4bd}
-.map-sticker{background:#f5f0df;border-color:#c3a45e}
-.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#f5f0df;color:#1c3023}
-.leaflet-control-attribution{background:#10251bcc!important;color:#c5d2c0!important}
-.leaflet-control-attribution a{color:#d8bd7e!important}
-@media(max-width:680px){.brand{letter-spacing:.045em;font-size:8px}.panel{background:linear-gradient(145deg,rgba(19,43,29,.98),rgba(10,25,17,.98))}.tools{background:#10251beF}}
+
 
 </style>
 </head>
